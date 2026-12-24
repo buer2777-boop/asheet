@@ -1,0 +1,1 @@
+{"sheet":"sales","primary":"id","types":{"quantity":"integer","price":"decimal(18,2)"}}

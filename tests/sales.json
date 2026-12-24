@@ -1,0 +1,5 @@
+{"sheet":"sales","rows":[
+{"id":"001","product":"产品 A","quantity":"100","price":"20.00","revenue":"2000.00"},
+{"id":"002","product":"产品 B","quantity":"200","price":"30.00","revenue":"6000.00"},
+{"id":"003","product":"产品 C","quantity":"300","price":"40.00","revenue":"12000.00"}],
+"summary":{"total_revenue":"20000.00"}}

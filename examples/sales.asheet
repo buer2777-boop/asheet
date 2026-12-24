@@ -1,0 +1,17 @@
+@version 0.2
+@calculation decimal-v1
+@sheet sales
+@mode table
+@schema
+id:string:primary
+product:string
+quantity:integer
+price:decimal(18,2)
+@data
+001,产品 A,100,20.00
+002,产品 B,200,30.00
+003,产品 C,300,40.00
+@formula
+revenue = quantity * price
+@summary
+total_revenue = SUM(revenue)
