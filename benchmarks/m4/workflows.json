@@ -1,0 +1,1090 @@
+{
+  "versions": {
+    "tiktoken": "0.13.0",
+    "xlsxwriter": "3.2.9",
+    "psutil": "7.2.2"
+  },
+  "mode": "fixed tool replay; no model calls",
+  "runs": [
+    {
+      "rows": 100,
+      "kind": "csv",
+      "initMs": 0.8688999996593338,
+      "actions": {
+        "find": {
+          "ms": 0.1523000000815955,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 0.6408000008377712,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 182
+        },
+        "explain": {
+          "ms": 0.00650000038149301,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 73
+        },
+        "batch": {
+          "ms": 0.6551999995281221,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1026
+        },
+        "recover": {
+          "ms": 0.5513999994946062,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 212
+        }
+      },
+      "bytes": 2751,
+      "storageBytes": 2751,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "csv",
+      "initMs": 1.7343999998047366,
+      "actions": {
+        "find": {
+          "ms": 0.011799999811046291,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 0.8929000005082344,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 182
+        },
+        "explain": {
+          "ms": 0.019099999917671084,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 73
+        },
+        "batch": {
+          "ms": 0.8574000003136462,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1026
+        },
+        "recover": {
+          "ms": 0.6887999998070882,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 212
+        }
+      },
+      "bytes": 2751,
+      "storageBytes": 2751,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "csv",
+      "initMs": 0.7742999996480648,
+      "actions": {
+        "find": {
+          "ms": 0.009000000318337698,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 0.5577000001721899,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 182
+        },
+        "explain": {
+          "ms": 0.005200000487093348,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 73
+        },
+        "batch": {
+          "ms": 0.5294000002322719,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1026
+        },
+        "recover": {
+          "ms": 0.47730000005685724,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 212
+        }
+      },
+      "bytes": 2751,
+      "storageBytes": 2751,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "xlsx",
+      "initMs": 15.580700000100478,
+      "actions": {
+        "find": {
+          "ms": 0.009500000487605575,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 2.408800000011979,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 182
+        },
+        "explain": {
+          "ms": 0.006599999323952943,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 73
+        },
+        "batch": {
+          "ms": 9.997199999816075,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1026
+        },
+        "recover": {
+          "ms": 8.735200000046461,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 212
+        }
+      },
+      "bytes": 8666,
+      "storageBytes": 8665,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "xlsx",
+      "initMs": 6.091799999921932,
+      "actions": {
+        "find": {
+          "ms": 0.009200000022246968,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 2.4268000006486545,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 182
+        },
+        "explain": {
+          "ms": 0.005200000487093348,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 73
+        },
+        "batch": {
+          "ms": 12.011599999823375,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1026
+        },
+        "recover": {
+          "ms": 13.544200000069395,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 212
+        }
+      },
+      "bytes": 8666,
+      "storageBytes": 8665,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "xlsx",
+      "initMs": 4.003000000011525,
+      "actions": {
+        "find": {
+          "ms": 0.009300000783696305,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 1.923700000588724,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 182
+        },
+        "explain": {
+          "ms": 0.004799999260285404,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 73
+        },
+        "batch": {
+          "ms": 14.843699999801174,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1026
+        },
+        "recover": {
+          "ms": 9.568600000420702,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 212
+        }
+      },
+      "bytes": 8666,
+      "storageBytes": 8665,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "asheet",
+      "initMs": 29.00210000007064,
+      "actions": {
+        "find": {
+          "ms": 7.869199999731791,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 28.379699999277364,
+          "calls": 2,
+          "requestTokens": 78,
+          "responseTokens": 366
+        },
+        "explain": {
+          "ms": 7.627900000443333,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 191
+        },
+        "batch": {
+          "ms": 33.02419999999984,
+          "calls": 2,
+          "requestTokens": 230,
+          "responseTokens": 1276
+        },
+        "recover": {
+          "ms": 43.81959999955143,
+          "calls": 4,
+          "requestTokens": 137,
+          "responseTokens": 408
+        }
+      },
+      "bytes": 2971,
+      "storageBytes": 56219,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "asheet",
+      "initMs": 27.204900000469934,
+      "actions": {
+        "find": {
+          "ms": 7.161999999880209,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 27.735300000131247,
+          "calls": 2,
+          "requestTokens": 76,
+          "responseTokens": 362
+        },
+        "explain": {
+          "ms": 6.7490000001271255,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 191
+        },
+        "batch": {
+          "ms": 27.83869999984745,
+          "calls": 2,
+          "requestTokens": 231,
+          "responseTokens": 1278
+        },
+        "recover": {
+          "ms": 43.52550000021438,
+          "calls": 4,
+          "requestTokens": 139,
+          "responseTokens": 412
+        }
+      },
+      "bytes": 2971,
+      "storageBytes": 56219,
+      "ok": true
+    },
+    {
+      "rows": 100,
+      "kind": "asheet",
+      "initMs": 27.77940000032686,
+      "actions": {
+        "find": {
+          "ms": 7.144000000153028,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 32.11289999944711,
+          "calls": 2,
+          "requestTokens": 76,
+          "responseTokens": 362
+        },
+        "explain": {
+          "ms": 8.484599999974307,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 191
+        },
+        "batch": {
+          "ms": 45.887799999945855,
+          "calls": 2,
+          "requestTokens": 231,
+          "responseTokens": 1278
+        },
+        "recover": {
+          "ms": 53.143699999964156,
+          "calls": 4,
+          "requestTokens": 141,
+          "responseTokens": 416
+        }
+      },
+      "bytes": 2971,
+      "storageBytes": 56219,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "csv",
+      "initMs": 25.935300000128336,
+      "actions": {
+        "find": {
+          "ms": 0.5956000004516682,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 5.265899999358226,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.0057999995988211595,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 3.94490000053338,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 6.76610000027722,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 295592,
+      "storageBytes": 295592,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "csv",
+      "initMs": 42.86839999986114,
+      "actions": {
+        "find": {
+          "ms": 2.0799000003535184,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 11.79489999958605,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.006300000677583739,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 4.5497999990402604,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 6.119800000305986,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 295592,
+      "storageBytes": 295592,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "csv",
+      "initMs": 16.413499999544,
+      "actions": {
+        "find": {
+          "ms": 0.39589999960298883,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 4.073799999787298,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.0052999994295532815,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 5.355399999643851,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 4.502700000557525,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 295592,
+      "storageBytes": 295592,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "xlsx",
+      "initMs": 25.333800000225892,
+      "actions": {
+        "find": {
+          "ms": 0.35650000063469633,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 44.254499999624386,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.012200000128359534,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 61.47770000006858,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 81.75989999926969,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 364139,
+      "storageBytes": 364139,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "xlsx",
+      "initMs": 28.58840000044438,
+      "actions": {
+        "find": {
+          "ms": 0.36980000004405156,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 43.65300000063144,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.007200000254670158,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 49.64990000007674,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 49.408599998969294,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 364139,
+      "storageBytes": 364139,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "xlsx",
+      "initMs": 38.9047999997274,
+      "actions": {
+        "find": {
+          "ms": 1.6659000002618995,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 46.738500001083594,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.017999999727180693,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 53.98180000065622,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 47.264600000744394,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 364139,
+      "storageBytes": 364139,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "asheet",
+      "initMs": 56.984900000315974,
+      "actions": {
+        "find": {
+          "ms": 20.638899999539717,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 70.7604999997784,
+          "calls": 2,
+          "requestTokens": 76,
+          "responseTokens": 366
+        },
+        "explain": {
+          "ms": 22.968199999922945,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 194
+        },
+        "batch": {
+          "ms": 66.34510000094451,
+          "calls": 2,
+          "requestTokens": 228,
+          "responseTokens": 1276
+        },
+        "recover": {
+          "ms": 93.3275000006688,
+          "calls": 4,
+          "requestTokens": 140,
+          "responseTokens": 418
+        }
+      },
+      "bytes": 295812,
+      "storageBytes": 1520516,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "asheet",
+      "initMs": 62.92870000015682,
+      "actions": {
+        "find": {
+          "ms": 28.535000000374566,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 68.58360000023822,
+          "calls": 2,
+          "requestTokens": 76,
+          "responseTokens": 366
+        },
+        "explain": {
+          "ms": 20.39820000027248,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 194
+        },
+        "batch": {
+          "ms": 65.86460000016814,
+          "calls": 2,
+          "requestTokens": 226,
+          "responseTokens": 1272
+        },
+        "recover": {
+          "ms": 90.65600000121776,
+          "calls": 4,
+          "requestTokens": 139,
+          "responseTokens": 416
+        }
+      },
+      "bytes": 295812,
+      "storageBytes": 1520516,
+      "ok": true
+    },
+    {
+      "rows": 10000,
+      "kind": "asheet",
+      "initMs": 53.11189999974886,
+      "actions": {
+        "find": {
+          "ms": 19.01830000042537,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 66.69489999967482,
+          "calls": 2,
+          "requestTokens": 73,
+          "responseTokens": 360
+        },
+        "explain": {
+          "ms": 20.556699999360717,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 194
+        },
+        "batch": {
+          "ms": 67.371600000115,
+          "calls": 2,
+          "requestTokens": 232,
+          "responseTokens": 1284
+        },
+        "recover": {
+          "ms": 90.92039999995905,
+          "calls": 4,
+          "requestTokens": 140,
+          "responseTokens": 418
+        }
+      },
+      "bytes": 295812,
+      "storageBytes": 1520516,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "csv",
+      "initMs": 118.53739999969548,
+      "actions": {
+        "find": {
+          "ms": 5.567700000028708,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 40.289300000040384,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.007100000402715523,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 40.81830000086484,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 45.880200002102356,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 3056256,
+      "storageBytes": 3056256,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "csv",
+      "initMs": 136.1358999993172,
+      "actions": {
+        "find": {
+          "ms": 7.897800000137067,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 44.688099999802944,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.007100000402715523,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 40.9735000002911,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 45.395600000119884,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 3056256,
+      "storageBytes": 3056256,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "csv",
+      "initMs": 118.88869999984308,
+      "actions": {
+        "find": {
+          "ms": 4.6210999998947955,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 36.476300000686024,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.006000000212225132,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 36.458999999922526,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 41.51079999974172,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 3056256,
+      "storageBytes": 3056256,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "xlsx",
+      "initMs": 203.70660000025964,
+      "actions": {
+        "find": {
+          "ms": 4.814900000383204,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 425.0472000003356,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.007200000254670158,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 432.25079999956506,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 443.6924999981784,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 3594671,
+      "storageBytes": 3594671,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "xlsx",
+      "initMs": 230.45530000035797,
+      "actions": {
+        "find": {
+          "ms": 4.178399999545945,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 435.8621999990646,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.006100000064179767,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 445.0230000002193,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 434.8906999985047,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 3594671,
+      "storageBytes": 3594671,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "xlsx",
+      "initMs": 181.61390000022948,
+      "actions": {
+        "find": {
+          "ms": 4.010800000287418,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 23
+        },
+        "correct": {
+          "ms": 427.3353999997198,
+          "calls": 2,
+          "requestTokens": 58,
+          "responseTokens": 186
+        },
+        "explain": {
+          "ms": 0.00889999955688836,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 74
+        },
+        "batch": {
+          "ms": 473.6883999994461,
+          "calls": 2,
+          "requestTokens": 212,
+          "responseTokens": 1030
+        },
+        "recover": {
+          "ms": 452.11120000112714,
+          "calls": 4,
+          "requestTokens": 122,
+          "responseTokens": 216
+        }
+      },
+      "bytes": 3594671,
+      "storageBytes": 3594671,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "asheet",
+      "initMs": 257.4518999999782,
+      "actions": {
+        "find": {
+          "ms": 157.31340000002092,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 482.0716000003813,
+          "calls": 2,
+          "requestTokens": 74,
+          "responseTokens": 362
+        },
+        "explain": {
+          "ms": 163.67770000033488,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 194
+        },
+        "batch": {
+          "ms": 421.88660000010714,
+          "calls": 2,
+          "requestTokens": 231,
+          "responseTokens": 1282
+        },
+        "recover": {
+          "ms": 546.5162999998938,
+          "calls": 4,
+          "requestTokens": 137,
+          "responseTokens": 412
+        }
+      },
+      "bytes": 3056476,
+      "storageBytes": 15336284,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "asheet",
+      "initMs": 234.52160000033473,
+      "actions": {
+        "find": {
+          "ms": 130.70729999981268,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 453.32890000008774,
+          "calls": 2,
+          "requestTokens": 74,
+          "responseTokens": 362
+        },
+        "explain": {
+          "ms": 148.48720000009052,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 194
+        },
+        "batch": {
+          "ms": 443.22229999943374,
+          "calls": 2,
+          "requestTokens": 227,
+          "responseTokens": 1274
+        },
+        "recover": {
+          "ms": 559.6239999995305,
+          "calls": 4,
+          "requestTokens": 139,
+          "responseTokens": 416
+        }
+      },
+      "bytes": 3056476,
+      "storageBytes": 15336284,
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "kind": "asheet",
+      "initMs": 231.57400000036432,
+      "actions": {
+        "find": {
+          "ms": 139.35550000041985,
+          "calls": 1,
+          "requestTokens": 30,
+          "responseTokens": 45
+        },
+        "correct": {
+          "ms": 415.3597999993508,
+          "calls": 2,
+          "requestTokens": 74,
+          "responseTokens": 362
+        },
+        "explain": {
+          "ms": 141.1588999999367,
+          "calls": 1,
+          "requestTokens": 24,
+          "responseTokens": 194
+        },
+        "batch": {
+          "ms": 423.0913999999757,
+          "calls": 2,
+          "requestTokens": 231,
+          "responseTokens": 1282
+        },
+        "recover": {
+          "ms": 600.7743999998638,
+          "calls": 4,
+          "requestTokens": 138,
+          "responseTokens": 414
+        }
+      },
+      "bytes": 3056476,
+      "storageBytes": 15336284,
+      "ok": true
+    }
+  ]
+}

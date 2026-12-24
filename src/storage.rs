@@ -207,7 +207,7 @@ impl Store {
         let book = id(q, "book")?;
         let op = text(q, "op")?;
         let write = matches!(op, "commit" | "revert" | "preview" | "cancel");
-        if (write || op == "history") && !access_ok(self.access) {
+        if (write || matches!(op, "history" | "receipt")) && !access_ok(self.access) {
             return Err(err("FORBIDDEN"));
         }
         let tx = self
@@ -228,6 +228,24 @@ impl Store {
         };
         let mut result = match op {
             "commit" => ctx.commit(q)?,
+            "receipt" => {
+                only(q, &["op", "book", "requestId"])?;
+                let raw = tx
+                    .query_row(
+                        "SELECT receipt FROM requests WHERE book=? AND actor=? AND request_id=?",
+                        params![book, self.actor, id(q, "requestId")?],
+                        |r| r.get::<_, String>(0),
+                    )
+                    .optional()
+                    .map_err(sql)?
+                    .ok_or_else(|| err("REQUEST_NOT_FOUND"))?;
+                decode(raw)?
+            }
+            "head" if self.access.summaries || self.access.details => {
+                only(q, &["op", "book"])?;
+                json!({"revision":current})
+            }
+            "head" => return Err(err("FORBIDDEN")),
             "history" => ctx.history(q)?,
             "cancel" => {
                 only(q, &["op", "book", "previewId"])?;
@@ -320,10 +338,9 @@ impl Context<'_> {
         let mut out = s.request(&q)?;
         out["revision"] = json!(rev);
         if q["op"] == "describe" && access_ok(self.access) {
-            out["operations"]
-                .as_array_mut()
-                .unwrap()
-                .extend(["history", "commit", "cancel", "revert"].map(Value::from))
+            out["operations"].as_array_mut().unwrap().extend(
+                ["history", "commit", "cancel", "revert", "receipt", "head"].map(Value::from),
+            )
         }
         Ok(out)
     }

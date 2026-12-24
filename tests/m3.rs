@@ -39,6 +39,16 @@ fn restart_retry_revert_and_history() {
     assert_eq!(receipt["revision"], 2);
     let mut db = store(&path, "alice");
     assert_eq!(db.request(&req).unwrap(), receipt);
+    let query = json!({"op":"receipt","book":"demo","requestId":"r1"});
+    assert_eq!(db.request(&query).unwrap(), receipt);
+    assert_eq!(
+        store(&path, "bob").request(&query).unwrap_err()["code"],
+        "REQUEST_NOT_FOUND"
+    );
+    assert_eq!(
+        db.request(&json!({"op":"head","book":"demo"})).unwrap()["revision"],
+        2
+    );
     let mut bad = req.clone();
     bad["previewId"] = json!("different");
     assert_eq!(db.request(&bad).unwrap_err()["code"], "REQUEST_ID_REUSED");

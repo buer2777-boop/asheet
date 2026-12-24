@@ -1,0 +1,254 @@
+{
+  "timestamp": "2026-12-24T21:21:43.4814947+08:00",
+  "guest": "ASHEET-TEST",
+  "edition": "Professional",
+  "version": "26H2",
+  "build": "26300.9457",
+  "architecture": "AMD64",
+  "network": [
+    "Disconnected"
+  ],
+  "extraInstallations": [],
+  "zipSHA256": "F7D4A540C4E9184A937D94BC4A72E379F5A35451B2BEA9AB514DBB001F9E4032",
+  "exeSHA256": "A53590AC59D4CD5761AA7950705BDFE15A3CBFC0F05D598CB44C23356F805858",
+  "test": {
+    "m4": {
+      "repeatMs": [
+        9.642100000000001,
+        11.7758,
+        13.979800000000001,
+        16.7878,
+        14.706700000000001,
+        16.7182,
+        13.6844,
+        11.1963,
+        10.1354,
+        8.009500000000001,
+        9.4482,
+        8.4589,
+        9.198400000000001,
+        8.1685,
+        10.58
+      ],
+      "sampledPeakBytes": 4354048,
+      "firstCalculateMs": 668.4338,
+      "version": {
+        "calculations": [
+          "decimal-v1"
+        ],
+        "capabilities": [
+          "receipt",
+          "head"
+        ],
+        "fileProtocol": "m2-v1",
+        "formats": [
+          "0.2"
+        ],
+        "protocol": "m3-v1",
+        "sqlite": "3.55.0",
+        "version": "0.4.0"
+      }
+    },
+    "m3": {
+      "engine": {
+        "calculations": [
+          "decimal-v1"
+        ],
+        "capabilities": [
+          "receipt",
+          "head"
+        ],
+        "fileProtocol": "m2-v1",
+        "formats": [
+          "0.2"
+        ],
+        "protocol": "m3-v1",
+        "sqlite": "3.55.0",
+        "version": "0.4.0"
+      },
+      "revisions": [
+        1,
+        2,
+        3
+      ],
+      "retrySameReceipt": true,
+      "historyEntries": 3,
+      "committed": "19400.00",
+      "restored": "20000.00",
+      "delta": "-600.00",
+      "csvRow": {
+        "id": "002",
+        "product": "产品 B",
+        "revenue": "5400.00"
+      },
+      "functions": {
+        "avg": "6666.666666666666666666666666666667",
+        "hi": "12000.00",
+        "lo": "2000.00",
+        "n": "3",
+        "total_revenue": "20000.00"
+      },
+      "sourceUnchanged": true,
+      "passed": true
+    },
+    "m2": {
+      "find": {
+        "nextCursor": null,
+        "revision": "874d410b81ce4cd7",
+        "rows": [
+          {
+            "id": "002",
+            "price": "30.00",
+            "quantity": "200"
+          }
+        ],
+        "sheet": "sales",
+        "total": 1,
+        "truncated": false
+      },
+      "pagination": true,
+      "preview": {
+        "baseRevision": "874d410b81ce4cd7",
+        "counts": {
+          "affectedRows": 1,
+          "derived": 2,
+          "direct": 1,
+          "recomputedCells": 1,
+          "recomputedSummaries": 1
+        },
+        "derived": [
+          {
+            "after": "5400.00",
+            "before": "6000.00",
+            "delta": "-600.00",
+            "field": "revenue",
+            "key": "002"
+          },
+          {
+            "after": "19400.00",
+            "before": "20000.00",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          }
+        ],
+        "direct": [
+          {
+            "after": "180",
+            "before": "200",
+            "delta": "-20",
+            "field": "quantity",
+            "key": "002"
+          }
+        ],
+        "errors": [],
+        "nextCursor": null,
+        "previewId": "p-9a1957d34bfb84f4",
+        "revision": "874d410b81ce4cd7",
+        "sheet": "sales",
+        "total": 3,
+        "truncated": false
+      },
+      "explain": {
+        "after": "19400.00",
+        "before": "20000.00",
+        "delta": "-600.00",
+        "formula": "SUM(revenue)",
+        "inputs": [
+          {
+            "after": "5400.00",
+            "before": "6000.00",
+            "delta": "-600.00",
+            "field": "revenue",
+            "formula": "quantity * price",
+            "inputs": [
+              {
+                "after": "180",
+                "before": "200",
+                "delta": "-20",
+                "field": "quantity",
+                "key": "002",
+                "value": "180"
+              },
+              {
+                "after": "30.00",
+                "before": "30.00",
+                "delta": "0.00",
+                "field": "price",
+                "key": "002",
+                "value": "30.00"
+              }
+            ],
+            "key": "002",
+            "value": "5400.00"
+          }
+        ],
+        "summary": "total_revenue",
+        "value": "19400.00"
+      },
+      "readAfterPreview": {
+        "nextCursor": null,
+        "revision": "874d410b81ce4cd7",
+        "rows": [
+          {
+            "id": "002",
+            "quantity": "200",
+            "revenue": "6000.00"
+          }
+        ],
+        "sheet": "sales",
+        "total": 1,
+        "truncated": false
+      },
+      "sourceUnchanged": true
+    },
+    "user": "ASHEET-TEST\\ASheetQA",
+    "adminGroup": false,
+    "tools": [],
+    "pathCleared": true,
+    "validate": {
+      "records": 3,
+      "sheet": "sales",
+      "valid": true
+    },
+    "calculate": {
+      "rows": [
+        {
+          "id": "001",
+          "price": "20.00",
+          "product": "产品 A",
+          "quantity": "100",
+          "revenue": "2000.00"
+        },
+        {
+          "id": "002",
+          "price": "30.00",
+          "product": "产品 B",
+          "quantity": "200",
+          "revenue": "6000.00"
+        },
+        {
+          "id": "003",
+          "price": "40.00",
+          "product": "产品 C",
+          "quantity": "300",
+          "revenue": "12000.00"
+        }
+      ],
+      "sheet": "sales",
+      "summary": {
+        "total_revenue": "20000.00"
+      }
+    },
+    "saveAs": {
+      "records": 3,
+      "saved": true,
+      "sheet": "sales"
+    },
+    "reopenedEqual": true,
+    "deniedWrite": "IO_ERROR",
+    "sourceUnchanged": true,
+    "readOnlyDirectoryFiles": 2,
+    "bundledSmoke": true,
+    "passed": true
+  }
+}

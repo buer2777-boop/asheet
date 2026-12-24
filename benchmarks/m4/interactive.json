@@ -1,0 +1,1567 @@
+[
+  {
+    "decision": {
+      "op": "find",
+      "filter": {
+        "product": "产品 B"
+      },
+      "fields": [
+        "id",
+        "quantity",
+        "price"
+      ],
+      "limit": 2
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.033099999200203456,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "200",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.018900000213761814,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "200",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100-asheet": {
+        "ms": 9.3962000000829,
+        "requestTokens": 30,
+        "responseTokens": 45,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "price": "30.00",
+              "quantity": "200"
+            }
+          ]
+        }
+      },
+      "10000-csv": {
+        "ms": 0.5225999993854202,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "200",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.5819999996674596,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "200",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "10000-asheet": {
+        "ms": 21.864600000299106,
+        "requestTokens": 30,
+        "responseTokens": 45,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "price": "30.00",
+              "quantity": "200"
+            }
+          ]
+        }
+      },
+      "100000-csv": {
+        "ms": 6.797300000471296,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "200",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100000-xlsx": {
+        "ms": 6.363500000588829,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "200",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100000-asheet": {
+        "ms": 150.38379999987228,
+        "requestTokens": 30,
+        "responseTokens": 45,
+        "summary": {
+          "revision": 1,
+          "rows": [
+            {
+              "id": "002",
+              "price": "30.00",
+              "quantity": "200"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "preview",
+      "baseRevision": 1,
+      "changes": [
+        {
+          "key": "002",
+          "field": "quantity",
+          "expect": "200",
+          "set": "180"
+        }
+      ]
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.03290000040578889,
+        "requestTokens": 34,
+        "responseTokens": 94,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495912.81",
+            "after": "13495312.81",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.016399999367422424,
+        "requestTokens": 34,
+        "responseTokens": 94,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495912.81",
+            "after": "13495312.81",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-asheet": {
+        "ms": 20.45749999979307,
+        "requestTokens": 34,
+        "responseTokens": 178,
+        "summary": {
+          "revision": 1,
+          "difference": {
+            "after": "13495312.81",
+            "before": "13495912.81",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "10000-csv": {
+        "ms": 0.023399999918183312,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249667073.66",
+            "after": "1249666473.66",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.011099999937869143,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249667073.66",
+            "after": "1249666473.66",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-asheet": {
+        "ms": 32.89390000009007,
+        "requestTokens": 34,
+        "responseTokens": 183,
+        "summary": {
+          "revision": 1,
+          "difference": {
+            "after": "1249666473.66",
+            "before": "1249667073.66",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "100000-csv": {
+        "ms": 0.023600000531587284,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010991.29",
+            "after": "12537010391.29",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-xlsx": {
+        "ms": 0.012900000001536682,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010991.29",
+            "after": "12537010391.29",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-asheet": {
+        "ms": 185.38270000044577,
+        "requestTokens": 34,
+        "responseTokens": 186,
+        "summary": {
+          "revision": 1,
+          "difference": {
+            "after": "12537010391.29",
+            "before": "12537010991.29",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "commit",
+      "baseRevision": 1,
+      "previewId": "$last",
+      "requestId": "correct"
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.7534000005762209,
+        "requestTokens": 24,
+        "responseTokens": 88,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495912.81",
+            "after": "13495312.81",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-xlsx": {
+        "ms": 2.899500000239641,
+        "requestTokens": 24,
+        "responseTokens": 88,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495912.81",
+            "after": "13495312.81",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-asheet": {
+        "ms": 69.11979999949835,
+        "requestTokens": 38,
+        "responseTokens": 176,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "after": "13495312.81",
+            "before": "13495912.81",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "10000-csv": {
+        "ms": 4.661999999370892,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249667073.66",
+            "after": "1249666473.66",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-xlsx": {
+        "ms": 43.340299999726994,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249667073.66",
+            "after": "1249666473.66",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-asheet": {
+        "ms": 39.49479999937466,
+        "requestTokens": 41,
+        "responseTokens": 181,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "after": "1249666473.66",
+            "before": "1249667073.66",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "100000-csv": {
+        "ms": 40.01900000002934,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010991.29",
+            "after": "12537010391.29",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-xlsx": {
+        "ms": 403.35289999984525,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010991.29",
+            "after": "12537010391.29",
+            "delta": "-600.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-asheet": {
+        "ms": 280.4759999999078,
+        "requestTokens": 44,
+        "responseTokens": 184,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "after": "12537010391.29",
+            "before": "12537010991.29",
+            "delta": "-600.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "explain",
+      "key": "002",
+      "summary": "total_revenue",
+      "depth": 2
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.015900000107649248,
+        "requestTokens": 24,
+        "responseTokens": 73,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "13495312.81",
+          "inputs": [
+            {
+              "key": "002",
+              "field": "quantity",
+              "before": "200",
+              "after": "180"
+            }
+          ]
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.0075000007200287655,
+        "requestTokens": 24,
+        "responseTokens": 73,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "13495312.81",
+          "inputs": [
+            {
+              "key": "002",
+              "field": "quantity",
+              "before": "200",
+              "after": "180"
+            }
+          ]
+        }
+      },
+      "100-asheet": {
+        "ms": 7.862299999942479,
+        "requestTokens": 24,
+        "responseTokens": 191,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "13495312.81",
+          "inputs": [
+            {
+              "after": "5400.00",
+              "before": "6000.00",
+              "delta": "-600.00",
+              "field": "revenue",
+              "formula": "quantity * price",
+              "inputs": [
+                {
+                  "after": "180",
+                  "before": "200",
+                  "delta": "-20",
+                  "field": "quantity",
+                  "key": "002",
+                  "value": "180"
+                },
+                {
+                  "after": "30.00",
+                  "before": "30.00",
+                  "delta": "0.00",
+                  "field": "price",
+                  "key": "002",
+                  "value": "30.00"
+                }
+              ],
+              "key": "002",
+              "value": "5400.00"
+            }
+          ]
+        }
+      },
+      "10000-csv": {
+        "ms": 0.01739999970595818,
+        "requestTokens": 24,
+        "responseTokens": 74,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "1249666473.66",
+          "inputs": [
+            {
+              "key": "002",
+              "field": "quantity",
+              "before": "200",
+              "after": "180"
+            }
+          ]
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.004600000465870835,
+        "requestTokens": 24,
+        "responseTokens": 74,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "1249666473.66",
+          "inputs": [
+            {
+              "key": "002",
+              "field": "quantity",
+              "before": "200",
+              "after": "180"
+            }
+          ]
+        }
+      },
+      "10000-asheet": {
+        "ms": 20.47339999990072,
+        "requestTokens": 24,
+        "responseTokens": 194,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "1249666473.66",
+          "inputs": [
+            {
+              "after": "5400.00",
+              "before": "6000.00",
+              "delta": "-600.00",
+              "field": "revenue",
+              "formula": "quantity * price",
+              "inputs": [
+                {
+                  "after": "180",
+                  "before": "200",
+                  "delta": "-20",
+                  "field": "quantity",
+                  "key": "002",
+                  "value": "180"
+                },
+                {
+                  "after": "30.00",
+                  "before": "30.00",
+                  "delta": "0.00",
+                  "field": "price",
+                  "key": "002",
+                  "value": "30.00"
+                }
+              ],
+              "key": "002",
+              "value": "5400.00"
+            }
+          ]
+        }
+      },
+      "100000-csv": {
+        "ms": 0.0152000002344721,
+        "requestTokens": 24,
+        "responseTokens": 74,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "12537010391.29",
+          "inputs": [
+            {
+              "key": "002",
+              "field": "quantity",
+              "before": "200",
+              "after": "180"
+            }
+          ]
+        }
+      },
+      "100000-xlsx": {
+        "ms": 0.004099999387108255,
+        "requestTokens": 24,
+        "responseTokens": 74,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "12537010391.29",
+          "inputs": [
+            {
+              "key": "002",
+              "field": "quantity",
+              "before": "200",
+              "after": "180"
+            }
+          ]
+        }
+      },
+      "100000-asheet": {
+        "ms": 142.02060000025085,
+        "requestTokens": 24,
+        "responseTokens": 194,
+        "summary": {
+          "revision": 2,
+          "delta": "-600.00",
+          "value": "12537010391.29",
+          "inputs": [
+            {
+              "after": "5400.00",
+              "before": "6000.00",
+              "delta": "-600.00",
+              "field": "revenue",
+              "formula": "quantity * price",
+              "inputs": [
+                {
+                  "after": "180",
+                  "before": "200",
+                  "delta": "-20",
+                  "field": "quantity",
+                  "key": "002",
+                  "value": "180"
+                },
+                {
+                  "after": "30.00",
+                  "before": "30.00",
+                  "delta": "0.00",
+                  "field": "price",
+                  "key": "002",
+                  "value": "30.00"
+                }
+              ],
+              "key": "002",
+              "value": "5400.00"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "preview",
+      "baseRevision": 2,
+      "changes": [
+        {
+          "key": "000004",
+          "field": "quantity",
+          "expect": "984",
+          "set": "985"
+        },
+        {
+          "key": "000005",
+          "field": "quantity",
+          "expect": "877",
+          "set": "878"
+        },
+        {
+          "key": "000006",
+          "field": "quantity",
+          "expect": "506",
+          "set": "507"
+        },
+        {
+          "key": "000007",
+          "field": "quantity",
+          "expect": "529",
+          "set": "530"
+        },
+        {
+          "key": "000008",
+          "field": "quantity",
+          "expect": "32",
+          "set": "33"
+        },
+        {
+          "key": "000009",
+          "field": "quantity",
+          "expect": "879",
+          "set": "880"
+        },
+        {
+          "key": "000010",
+          "field": "quantity",
+          "expect": "760",
+          "set": "761"
+        },
+        {
+          "key": "000011",
+          "field": "quantity",
+          "expect": "174",
+          "set": "175"
+        },
+        {
+          "key": "000012",
+          "field": "quantity",
+          "expect": "576",
+          "set": "577"
+        },
+        {
+          "key": "000013",
+          "field": "quantity",
+          "expect": "211",
+          "set": "212"
+        }
+      ]
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.049500000386615284,
+        "requestTokens": 188,
+        "responseTokens": 516,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495312.81",
+            "after": "13497710.74",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.037200000406301115,
+        "requestTokens": 188,
+        "responseTokens": 516,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495312.81",
+            "after": "13497710.74",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100-asheet": {
+        "ms": 15.728400000625697,
+        "requestTokens": 188,
+        "responseTokens": 642,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "after": "13497710.74",
+            "before": "13495312.81",
+            "delta": "2397.93",
+            "summary": "total_revenue"
+          },
+          "direct": 10
+        }
+      },
+      "10000-csv": {
+        "ms": 0.06119999943621224,
+        "requestTokens": 188,
+        "responseTokens": 518,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249666473.66",
+            "after": "1249668871.59",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.03580000065994682,
+        "requestTokens": 188,
+        "responseTokens": 518,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249666473.66",
+            "after": "1249668871.59",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "10000-asheet": {
+        "ms": 30.977899999925285,
+        "requestTokens": 188,
+        "responseTokens": 639,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "after": "1249668871.59",
+            "before": "1249666473.66",
+            "delta": "2397.93",
+            "summary": "total_revenue"
+          },
+          "direct": 10
+        }
+      },
+      "100000-csv": {
+        "ms": 0.08059999981924193,
+        "requestTokens": 188,
+        "responseTokens": 518,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010391.29",
+            "after": "12537012789.22",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100000-xlsx": {
+        "ms": 0.06599999960599234,
+        "requestTokens": 188,
+        "responseTokens": 518,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010391.29",
+            "after": "12537012789.22",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100000-asheet": {
+        "ms": 157.65139999984967,
+        "requestTokens": 188,
+        "responseTokens": 641,
+        "summary": {
+          "revision": 2,
+          "difference": {
+            "after": "12537012789.22",
+            "before": "12537010391.29",
+            "delta": "2397.93",
+            "summary": "total_revenue"
+          },
+          "direct": 10
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "commit",
+      "baseRevision": 2,
+      "previewId": "$last",
+      "requestId": "batch"
+    },
+    "results": {
+      "100-csv": {
+        "ms": 2.0869999998467392,
+        "requestTokens": 24,
+        "responseTokens": 510,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495312.81",
+            "after": "13497710.74",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100-xlsx": {
+        "ms": 22.496099999443686,
+        "requestTokens": 24,
+        "responseTokens": 510,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13495312.81",
+            "after": "13497710.74",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100-asheet": {
+        "ms": 19.874300000083167,
+        "requestTokens": 45,
+        "responseTokens": 640,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "after": "13497710.74",
+            "before": "13495312.81",
+            "delta": "2397.93",
+            "summary": "total_revenue"
+          },
+          "direct": 10
+        }
+      },
+      "10000-csv": {
+        "ms": 4.399800000101095,
+        "requestTokens": 24,
+        "responseTokens": 512,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249666473.66",
+            "after": "1249668871.59",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "10000-xlsx": {
+        "ms": 61.072499999681895,
+        "requestTokens": 24,
+        "responseTokens": 512,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249666473.66",
+            "after": "1249668871.59",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "10000-asheet": {
+        "ms": 42.32090000004973,
+        "requestTokens": 40,
+        "responseTokens": 637,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "after": "1249668871.59",
+            "before": "1249666473.66",
+            "delta": "2397.93",
+            "summary": "total_revenue"
+          },
+          "direct": 10
+        }
+      },
+      "100000-csv": {
+        "ms": 39.02540000035515,
+        "requestTokens": 24,
+        "responseTokens": 512,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010391.29",
+            "after": "12537012789.22",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100000-xlsx": {
+        "ms": 408.6374999997133,
+        "requestTokens": 24,
+        "responseTokens": 512,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537010391.29",
+            "after": "12537012789.22",
+            "delta": "2397.93"
+          },
+          "direct": 10
+        }
+      },
+      "100000-asheet": {
+        "ms": 264.5028999995702,
+        "requestTokens": 42,
+        "responseTokens": 639,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "after": "12537012789.22",
+            "before": "12537010391.29",
+            "delta": "2397.93",
+            "summary": "total_revenue"
+          },
+          "direct": 10
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "preview",
+      "baseRevision": 2,
+      "changes": [
+        {
+          "key": "002",
+          "field": "quantity",
+          "expect": "180",
+          "set": "175"
+        }
+      ]
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.005099999725644011,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.0024000000848900527,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "100-asheet": {
+        "ms": 10.715999999774795,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "10000-csv": {
+        "ms": 0.001600000359758269,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.0005000001692678779,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "10000-asheet": {
+        "ms": 6.824600000072678,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "100000-csv": {
+        "ms": 0.0012999998943996616,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "100000-xlsx": {
+        "ms": 0.0005000001692678779,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      },
+      "100000-asheet": {
+        "ms": 7.6640999996016035,
+        "requestTokens": 34,
+        "responseTokens": 7,
+        "summary": {
+          "code": "VERSION_CONFLICT"
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "find",
+      "filter": {
+        "product": "产品 B"
+      },
+      "fields": [
+        "id",
+        "quantity",
+        "price"
+      ],
+      "limit": 2
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.021699999706470408,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "180",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.011899999663000926,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "180",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100-asheet": {
+        "ms": 7.777100000566861,
+        "requestTokens": 30,
+        "responseTokens": 45,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "price": "30.00",
+              "quantity": "180"
+            }
+          ]
+        }
+      },
+      "10000-csv": {
+        "ms": 0.6449000002248795,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "180",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.7538999998359941,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "180",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "10000-asheet": {
+        "ms": 20.966900000530586,
+        "requestTokens": 30,
+        "responseTokens": 45,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "price": "30.00",
+              "quantity": "180"
+            }
+          ]
+        }
+      },
+      "100000-csv": {
+        "ms": 5.065899999863177,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "180",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100000-xlsx": {
+        "ms": 5.509499999789114,
+        "requestTokens": 30,
+        "responseTokens": 23,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "quantity": "180",
+              "price": "30.00"
+            }
+          ]
+        }
+      },
+      "100000-asheet": {
+        "ms": 135.2004999998826,
+        "requestTokens": 30,
+        "responseTokens": 45,
+        "summary": {
+          "revision": 3,
+          "rows": [
+            {
+              "id": "002",
+              "price": "30.00",
+              "quantity": "180"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "preview",
+      "baseRevision": 3,
+      "changes": [
+        {
+          "key": "002",
+          "field": "quantity",
+          "expect": "180",
+          "set": "175"
+        }
+      ]
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.028899999961140566,
+        "requestTokens": 34,
+        "responseTokens": 94,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13497710.74",
+            "after": "13497560.74",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-xlsx": {
+        "ms": 0.012399999832268804,
+        "requestTokens": 34,
+        "responseTokens": 94,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13497710.74",
+            "after": "13497560.74",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-asheet": {
+        "ms": 26.88399999988178,
+        "requestTokens": 34,
+        "responseTokens": 179,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "after": "13497560.74",
+            "before": "13497710.74",
+            "delta": "-150.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "10000-csv": {
+        "ms": 0.020200000108161476,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249668871.59",
+            "after": "1249668721.59",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-xlsx": {
+        "ms": 0.007900000127847306,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249668871.59",
+            "after": "1249668721.59",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-asheet": {
+        "ms": 27.928600000450388,
+        "requestTokens": 34,
+        "responseTokens": 185,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "after": "1249668721.59",
+            "before": "1249668871.59",
+            "delta": "-150.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "100000-csv": {
+        "ms": 0.019799999790848233,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537012789.22",
+            "after": "12537012639.22",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-xlsx": {
+        "ms": 0.007700000423938036,
+        "requestTokens": 34,
+        "responseTokens": 96,
+        "summary": {
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537012789.22",
+            "after": "12537012639.22",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-asheet": {
+        "ms": 143.22230000016134,
+        "requestTokens": 34,
+        "responseTokens": 185,
+        "summary": {
+          "revision": 3,
+          "difference": {
+            "after": "12537012639.22",
+            "before": "12537012789.22",
+            "delta": "-150.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "op": "commit",
+      "baseRevision": 3,
+      "previewId": "$last",
+      "requestId": "recover"
+    },
+    "results": {
+      "100-csv": {
+        "ms": 0.641399999949499,
+        "requestTokens": 24,
+        "responseTokens": 88,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13497710.74",
+            "after": "13497560.74",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-xlsx": {
+        "ms": 7.950899999741523,
+        "requestTokens": 24,
+        "responseTokens": 88,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "13497710.74",
+            "after": "13497560.74",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100-asheet": {
+        "ms": 14.409999999770662,
+        "requestTokens": 39,
+        "responseTokens": 177,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "after": "13497560.74",
+            "before": "13497710.74",
+            "delta": "-150.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "10000-csv": {
+        "ms": 4.725599999801489,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249668871.59",
+            "after": "1249668721.59",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-xlsx": {
+        "ms": 47.1746000002895,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "1249668871.59",
+            "after": "1249668721.59",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "10000-asheet": {
+        "ms": 37.91030000047613,
+        "requestTokens": 43,
+        "responseTokens": 183,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "after": "1249668721.59",
+            "before": "1249668871.59",
+            "delta": "-150.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      },
+      "100000-csv": {
+        "ms": 39.064999999936845,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537012789.22",
+            "after": "12537012639.22",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-xlsx": {
+        "ms": 416.6793000003963,
+        "requestTokens": 24,
+        "responseTokens": 90,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "summary": "total_revenue",
+            "before": "12537012789.22",
+            "after": "12537012639.22",
+            "delta": "-150.00"
+          },
+          "direct": 1
+        }
+      },
+      "100000-asheet": {
+        "ms": 267.3573000001852,
+        "requestTokens": 43,
+        "responseTokens": 183,
+        "summary": {
+          "revision": 4,
+          "difference": {
+            "after": "12537012639.22",
+            "before": "12537012789.22",
+            "delta": "-150.00",
+            "summary": "total_revenue"
+          },
+          "direct": 1
+        }
+      }
+    }
+  },
+  {
+    "decision": {
+      "finish": "1647.93"
+    },
+    "results": {
+      "100-csv": "13497560.74",
+      "100-xlsx": "13497560.74",
+      "100-asheet": "13497560.74",
+      "10000-csv": "1249668721.59",
+      "10000-xlsx": "1249668721.59",
+      "10000-asheet": "1249668721.59",
+      "100000-csv": "12537012639.22",
+      "100000-xlsx": "12537012639.22",
+      "100000-asheet": "12537012639.22"
+    }
+  }
+]

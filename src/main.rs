@@ -50,7 +50,7 @@ fn run() -> Result<Value> {
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     match args.as_slice() {
         ["version", "--json"] => Ok(
-            json!({"version":env!("CARGO_PKG_VERSION"),"protocol":"m3-v1","fileProtocol":"m2-v1","formats":["0.2"],"calculations":["decimal-v1"],"sqlite":rusqlite::version()}),
+            json!({"version":env!("CARGO_PKG_VERSION"),"protocol":"m3-v1","capabilities":["receipt","head"],"fileProtocol":"m2-v1","formats":["0.2"],"calculations":["decimal-v1"],"sqlite":rusqlite::version()}),
         ),
         ["request"] => {
             let req = read_json(std::io::stdin())?;
