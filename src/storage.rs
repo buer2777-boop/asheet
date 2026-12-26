@@ -46,6 +46,7 @@ pub struct Store {
     db: Connection,
     actor: String,
     access: Access,
+    cached: Option<(String, i64, Session)>,
 }
 impl Store {
     pub fn open(path: &Path, actor: &str, access: Access) -> Result<Self> {
@@ -78,6 +79,7 @@ impl Store {
             db,
             actor: actor.to_owned(),
             access,
+            cached: None,
         })
     }
     pub fn import(&mut self, book: &str, b: &Book) -> Result<Value> {
@@ -260,8 +262,8 @@ impl Store {
                 }
                 json!({"cancelled":true,"revision":current})
             }
-            "revert" | "preview" => ctx.preview(q)?,
-            "describe" | "read" | "find" | "explain" => ctx.read(q)?,
+            "revert" | "preview" => ctx.preview(q, &mut self.cached)?,
+            "describe" | "read" | "find" | "explain" => ctx.read(q, &mut self.cached)?,
             _ => return Err(err("UNSUPPORTED_OPERATION")),
         };
         result["book"] = json!(book);
@@ -285,7 +287,20 @@ impl Context<'_> {
         s.revision = format!("{}-{rev}", tag(self.book));
         Ok(s)
     }
-    fn read(&self, q: &Value) -> Result<Value> {
+    // Revisions are immutable. Resolve head inside each transaction before
+    // reusing a snapshot. Commit still loads and validates its own baseline.
+    fn cached_session<'a>(
+        &self,
+        rev: i64,
+        cache: &'a mut Option<(String, i64, Session)>,
+    ) -> Result<&'a Session> {
+        if !matches!(cache, Some((book,r,_)) if book==self.book && *r==rev) {
+            *cache = None;
+            *cache = Some((self.book.to_owned(), rev, self.session(rev)?));
+        }
+        Ok(&cache.as_ref().unwrap().2)
+    }
+    fn read(&self, q: &Value, cache: &mut Option<(String, i64, Session)>) -> Result<Value> {
         let mut q = q.clone();
         let rev = if q.get("revision").is_some() {
             revision(&q, "revision")?
@@ -300,7 +315,7 @@ impl Context<'_> {
             && q.get("baseRevision").is_none()
             && rev > 1
             && access_ok(self.access);
-        let s = self.session(if compare { rev - 1 } else { rev })?;
+        let s = self.cached_session(if compare { rev - 1 } else { rev }, cache)?;
         if compare {
             let (raw, actor, created): (String, String, i64) = self
                 .db
@@ -344,7 +359,7 @@ impl Context<'_> {
         }
         Ok(out)
     }
-    fn preview(&self, q: &Value) -> Result<Value> {
+    fn preview(&self, q: &Value, cache: &mut Option<(String, i64, Session)>) -> Result<Value> {
         let mut q = q.clone();
         if q.get("revision").is_some() {
             return Err(invalid());
@@ -372,7 +387,7 @@ impl Context<'_> {
             q.as_object_mut().unwrap().remove("targetRevision");
             q["op"] = json!("preview");
         }
-        let s = self.session(self.current)?;
+        let s = self.cached_session(self.current, cache)?;
         q.as_object_mut().unwrap().remove("book");
         q["baseRevision"] = json!(s.revision());
         let cap = bounded(&q, "maxBytes", 262144, 1048576)?;

@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "asheet",
+  "n": 100000,
+  "bytes": 2735188,
+  "compressed": 898254,
+  "tokens": 1300069
+ },
+ {
+  "kind": "csv",
+  "n": 100000,
+  "bytes": 2735208,
+  "compressed": 898136,
+  "tokens": 1300074
+ },
+ {
+  "kind": "objects",
+  "n": 100000,
+  "bytes": 6935217,
+  "compressed": 1043521,
+  "tokens": 2100077
+ },
+ {
+  "kind": "compact",
+  "n": 100000,
+  "bytes": 3535217,
+  "compressed": 926516,
+  "tokens": 1400076
+ },
+ {
+  "kind": "cells",
+  "n": 100000,
+  "bytes": 10657517,
+  "compressed": 2759597,
+  "tokens": 4793091
+ },
+ {
+  "kind": "xlsx",
+  "n": 100000,
+  "bytes": 2620585,
+  "compressed": 2202142,
+  "tokens": null
+ },
+ {
+  "kind": "sqlite",
+  "n": 100000,
+  "bytes": 4829184,
+  "compressed": 1764004,
+  "tokens": null
+ }
+]

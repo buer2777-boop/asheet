@@ -2,11 +2,62 @@ use asheet::{Access, Result, Session, Store, import_csv, io_error, load};
 use serde_json::{Value, json};
 use std::{
     env,
-    io::Read,
+    io::{BufRead, Read, Write},
     path::{Path, PathBuf},
 };
 fn usage() -> Value {
-    json!({"code":"USAGE","reason":"validate FILE | calculate FILE | save-as FILE DEST | describe FILE_OR_BOOK | request [FILE] | import FILE --book ID | preview-import FILE --book ID --revision N | import-csv FILE --schema JSON_FILE --book ID | export ID DEST [--revision N] [--csv] [--results] [--safe] | version --json"})
+    json!({"code":"USAGE","reason":"validate FILE | calculate FILE | save-as FILE DEST | describe FILE_OR_BOOK | request [FILE] | session [FILE] | import FILE --book ID | preview-import FILE --book ID --revision N | import-csv FILE --schema JSON_FILE --book ID | export ID DEST [--revision N] [--csv] [--results] [--safe] | version --json"})
+}
+fn serve(mut request: impl FnMut(&Value) -> Result<Value>) -> Result<()> {
+    const MAX: usize = 1 << 20;
+    let mut input = std::io::stdin().lock();
+    let mut output = std::io::stdout().lock();
+    let mut line = Vec::new();
+    loop {
+        line.clear();
+        let n = input
+            .by_ref()
+            .take((MAX + 2) as u64)
+            .read_until(b'\n', &mut line)
+            .map_err(io_error)?;
+        if n == 0 {
+            return Ok(());
+        }
+        if line.last() == Some(&b'\n') {
+            line.pop();
+            if line.last() == Some(&b'\r') {
+                line.pop();
+            }
+        } else if n == MAX + 2 {
+            input.skip_until(b'\n').map_err(io_error)?;
+        }
+        let result = read_json(line.as_slice()).and_then(|v| request(&v));
+        let reply = match result {
+            Ok(v) => json!({"ok":true,"result":v}),
+            Err(e) => json!({"ok":false,"error":e}),
+        };
+        writeln!(output, "{reply}")
+            .and_then(|_| output.flush())
+            .map_err(io_error)?;
+    }
+}
+fn dispatch() -> Result<()> {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    if args.first().is_some_and(|arg| arg == "session") {
+        return match &args[1..] {
+            [file] => {
+                let session = Session::new(load(Path::new(file))?, Access::FULL)?;
+                serve(|q| session.request(q))
+            }
+            [] => {
+                let mut store = managed(false)?.0;
+                serve(|q| store.request(q))
+            }
+            _ => Err(usage()),
+        };
+    }
+    println!("{}", run()?);
+    Ok(())
 }
 fn read_json(input: impl Read) -> Result<Value> {
     let mut bytes = Vec::new();
@@ -131,11 +182,8 @@ fn run() -> Result<Value> {
     }
 }
 fn main() -> std::process::ExitCode {
-    match run() {
-        Ok(v) => {
-            println!("{v}");
-            std::process::ExitCode::SUCCESS
-        }
+    match dispatch() {
+        Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("{e}");
             std::process::ExitCode::FAILURE

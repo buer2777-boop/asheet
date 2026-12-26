@@ -1,0 +1,7 @@
+{
+ "injection": "abort receipt insert",
+ "code": "STORAGE_ERROR",
+ "revisionsAfterFailure": 1,
+ "receiptsAfterFailure": 0,
+ "revisionAfterTwoRetries": 2
+}

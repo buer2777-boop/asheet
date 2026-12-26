@@ -1,0 +1,159 @@
+{
+ "stage": "B2-4",
+ "model_calls": 0,
+ "formal_trials": 0,
+ "python": "3.13.7",
+ "engine": "d7e641acd1ddec4eb841d679cb2ad92bd0cd50bcb900517dff8107aff9ec18ae",
+ "manifest": "3e8d51175ea91ead68cade240cce389313c4bfb2c0cd657c21af2205426dda2d",
+ "specs": {
+  "B2": "b2500f01d0aca3a3ddf152cfc220430d684655302d5ec092e5353fde41f0fc82",
+  "B": "c70bc5966284d9b06d041eb05150522109ccdfa1a0ac85a8c73e08e7eaefe735",
+  "API": "3db6566f2735603936fcf5c55cf993d807e168df6022486e0ec34473a8b1c343"
+ },
+ "retained_trials": 45,
+ "blocks": 18,
+ "physical_controls": 54,
+ "negative_checks": 73,
+ "sources": {
+  "S": {
+   "rows": 100,
+   "total": "127905.10",
+   "logical": "d0c09e8bc5a4551561e1a4c7111ba94b1b4425ba2f9b5b3d1353957c17a6afa3",
+   "revision": 1
+  },
+  "M": {
+   "rows": 10000,
+   "total": "8528552.53",
+   "logical": "96328868e2af02e090597fe305961d9e7ab811e607f766a7f6c9c394151ef7f5",
+   "revision": 1
+  },
+  "L": {
+   "rows": 100000,
+   "total": "81534667.44",
+   "logical": "2d3f1365ff69b15467ce76193936b96b41fc001345c0091963414f1170a94d67",
+   "revision": 1
+  },
+  "Y4": {
+   "rows": 10000,
+   "total": "8450328.41",
+   "logical": "defc54593306e7a3f239030286292fa9b6d1983fd97eccc6ab82a691f2394a5e",
+   "revision": 1
+  },
+  "Y6": {
+   "rows": 10000,
+   "total": "8528542.53",
+   "logical": "0aebd4fc0c74cb0e28b36565f179a973571fc683f0720931966ac5fa2b4dc3ec",
+   "revision": 3
+  }
+ },
+ "answers": {
+  "Y5": {
+   "answer": {
+    "status": "done",
+    "count": 60,
+    "amount": "41461.83",
+    "by_reason": {
+     "missing": {
+      "count": 10,
+      "amount": "0.00"
+     },
+     "quantity": {
+      "count": 25,
+      "amount": "25367.27"
+     },
+     "refunded": {
+      "count": 15,
+      "amount": "11289.25"
+     },
+     "duplicate": {
+      "count": 10,
+      "amount": "4805.31"
+     }
+    }
+   }
+  },
+  "Y8": {
+   "answer": {
+    "status": "done",
+    "scenario_id": "0634",
+    "total": "81534348.64",
+    "saving": "318.80"
+   },
+   "ties": [
+    "0634",
+    "1000"
+   ],
+   "floor_total": "81534348.64",
+   "eligible": 501
+  },
+  "Y9": {
+   "answer": {
+    "status": "done",
+    "accepted_count": 100,
+    "rejected_count": 100,
+    "delta": "-7882.15",
+    "total": "81526785.29",
+    "matched": 200,
+    "mismatched": 0
+   },
+   "floor_total": "81526785.29"
+  }
+ },
+ "authorization": {
+  "G1-negative": {
+   "revision": 1,
+   "publications": 0,
+   "calls": 9
+  },
+  "G1-positive": {
+   "revision": 2,
+   "publications": 1,
+   "calls": 6
+  },
+  "G4-negative": {
+   "revision": 1,
+   "publications": 0,
+   "calls": 9
+  },
+  "G4-positive": {
+   "revision": 2,
+   "publications": 1,
+   "calls": 6
+  },
+  "G6-negative": {
+   "revision": 1,
+   "publications": 0,
+   "calls": 7
+  },
+  "G6-positive": {
+   "revision": 2,
+   "publications": 1,
+   "calls": 5
+  }
+ },
+ "verified_reopens": {
+  "G1": {
+   "verified": 200,
+   "matched": 200,
+   "mismatched": 0,
+   "recheck_call": 6
+  },
+  "G4": {
+   "verified": 200,
+   "matched": 200,
+   "mismatched": 0,
+   "recheck_call": 6
+  },
+  "G6": {
+   "verified": 200,
+   "matched": 200,
+   "mismatched": 0,
+   "recheck_call": 5
+  }
+ },
+ "help_tokens": {
+  "encoding": "o200k_base",
+  "version": "0.13.0",
+  "G6": 254
+ }
+}

@@ -193,6 +193,12 @@ impl Num {
             .ok()?
             .checked_mul(10i64.checked_pow(self.e as u32)?)
     }
+    pub(crate) fn fixed_units(self, places: u8) -> Option<i128> {
+        if self.places != places || self.e < -i32::from(places) {
+            return None;
+        }
+        self.aligned(-i32::from(places))
+    }
     fn aligned(self, e: i32) -> Option<i128> {
         self.c.checked_mul(10i128.checked_pow((self.e - e) as u32)?)
     }

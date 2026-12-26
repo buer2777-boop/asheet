@@ -49,7 +49,18 @@ ASheet 是面向用户和 AI Agent 的本地电子表格引擎。一个 `.asheet
 
 默认数据库位于 `%LOCALAPPDATA%\ASheet\books.sqlite3`，可通过 `ASHEET_HOME` 指定数据目录。导入后工作簿独立于源文件。导出会替换同名目标文件。具体请求见[受控工作簿协议](specs/m3.md)。
 
-## 基准测试结果
+## 连续请求（当前源码构建）
+
+从仓库根目录运行 `cargo build --release --locked`，再用 PowerShell 将多条 JSON 请求交给同一进程。
+
+```powershell
+@('{"op":"describe"}','{"op":"read","key":"002","fields":["revenue"]}') |
+    .\target\release\asheet.exe session .\examples\sales.asheet
+```
+
+有文件参数时固定启动快照，文件变化后需重开。省略文件参数时使用受控工作簿，每条请求带 book，支持提交和冲突检测。详见[会话协议](specs/m2.md#常驻-cli)和[优化复测](benchmarks/v1/OPTIMIZATION.md)。
+
+## 基准测试结果（优化前）
 
 以下为 ASheet 0.4.0 在 Windows 11 x64 上的实测记录。各列采用不同的计时范围，单位为毫秒。中位数和 P95 分别列在斜线两侧。
 

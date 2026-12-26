@@ -1,0 +1,27 @@
+@version 0.2
+@calculation decimal-v1
+@sheet orders
+@mode table
+@schema
+id:string:primary
+product:string
+region:string
+quantity:integer
+price:decimal(18,2)
+d:integer
+refunded:boolean
+@data
+0007,F,西,3,0.05,10,false
+0004,C,东,10,50.00,0,false
+0002,B,东,20,30.00,0,false
+0010,I,东,12,50.00,0,false
+0005,D,东,30,40.00,10,false
+0008,G,西,-2,15.00,0,false
+0006,E,东,40,20.00,0,true
+0003,B,西,5,30.00,0,false
+0001,A,东,10,20.00,0,false
+0009,H,西,0,100.00,0,false
+@formula
+revenue = IF(refunded,0.00,ROUND(quantity * price * (100 - d) / 100,2))
+@summary
+total = SUM(revenue)

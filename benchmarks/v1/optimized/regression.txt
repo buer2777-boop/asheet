@@ -1,0 +1,89 @@
+
+running 1 test
+test random_tests::incremental_vs_full_100_tables_100_steps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test dates_and_numeric_keys ... ok
+test diagnostics ... ok
+test arithmetic_and_nulls ... ok
+test bad_declarations_and_types ... ok
+test atomic_replacement ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+
+running 8 tests
+test permissions ... ok
+test bounded_reads ... ok
+test sorted_keys_nulls_and_noop ... ok
+test sales_and_explain ... ok
+test ordered_sum_and_atomic_pair ... ok
+test conflicts_and_failures ... ok
+test batch_and_dependency ... ok
+test cli_input_unchanged ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 10 tests
+test lazy_types_errors_and_empty_aggregates ... ok
+test functions_full_and_incremental ... ok
+test csv_preservation_and_safe_export ... ok
+
+running 1 test
+test failed_try_keeps_state ... ok
+test abrupt_exit_recovery ... ok
+test reimport_and_explain ... ok
+test concurrent_writers ... ok
+test restart_retry_revert_and_history ... ok
+test paged_preview_and_unrelated_edit ... ok
+test rollback_expiry_and_access ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+
+running 2 tests
+test frozen_oracle ... ok
+test independent_oracle ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.78s
+
+
+running 2 tests
+test bounds ... ok
+test manual ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test invalid_files ... ok
+test exact ... ok
+test roundtrip ... ok
+test failures ... ok
+test sales ... ok
+test cli ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 3 tests
+test sums_match_ordered_folds_for_missing_rounding_and_duplicates ... ok
+test file_stream_is_bounded_recovers_and_pins_revision ... ok
+test managed_stream_observes_external_commit ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

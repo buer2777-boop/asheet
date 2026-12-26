@@ -53,6 +53,20 @@ pub(crate) struct Trial {
 pub(crate) struct Cache {
     pub columns: Vec<Vec<Num>>,
     pub totals: Vec<Num>,
+    exact: Vec<Option<ExactSum>>,
+}
+// For N nonmissing numbers at one scale, N * max(abs(units)) < 10^34
+// makes every ordered partial sum exact, including across sign changes.
+#[derive(Clone, Copy)]
+struct ExactSum {
+    places: u8,
+    limit: i128,
+}
+impl ExactSum {
+    fn units(self, n: Num) -> Option<i128> {
+        n.fixed_units(self.places)
+            .filter(|v| v.unsigned_abs() <= self.limit as u128)
+    }
 }
 fn engine() -> Engine {
     Engine {
@@ -112,6 +126,20 @@ impl Book {
             .map(|_| Vec::with_capacity(self.rows))
             .collect();
         let mut totals = vec![formula::Aggregate::default(); self.sums.len()];
+        let mut first = BTreeMap::new();
+        let leaders: Vec<_> = self
+            .plan
+            .sums
+            .iter()
+            .enumerate()
+            .map(|(j, &target)| {
+                *first
+                    .entry((target, self.plan.aggregates[j].as_str()))
+                    .or_insert(j)
+            })
+            .collect();
+        let mut exact = vec![None; self.sums.len()];
+        let limit = (10i128.pow(34) - 1) / self.rows.max(1) as i128;
         for row in 0..self.rows {
             let mut values = self.inputs(row);
             for &i in &self.plan.order {
@@ -122,6 +150,21 @@ impl Book {
                 columns[i].push(n);
             }
             for (j, &target) in self.plan.sums.iter().enumerate() {
+                if leaders[j] != j {
+                    continue;
+                }
+                if row == 0 && self.plan.aggregates[j] == "SUM" && self.plan.types[target].is_some()
+                {
+                    exact[j] = values[target].map(|n| ExactSum {
+                        places: n.places,
+                        limit,
+                    });
+                }
+                if let Some(bound) = exact[j]
+                    && values[target].and_then(|n| bound.units(n)).is_none()
+                {
+                    exact[j] = None;
+                }
                 if self.plan.types[target].is_some()
                     && let Some(x) = values[target]
                 {
@@ -131,11 +174,35 @@ impl Book {
                 }
             }
         }
-        let totals=totals.iter().enumerate().map(|(j,a)|a.finish(&self.plan.aggregates[j],&mut e).map_err(|cause|json!({"code":"CALCULATION_ERROR","cause":cause,"field":self.sums[j].name}))).collect::<Result<Vec<_>>>()?;
-        Ok(Cache { columns, totals })
+        let totals=leaders.iter().enumerate().map(|(j,&leader)|totals[leader].finish(&self.plan.aggregates[j],&mut e).map_err(|cause|json!({"code":"CALCULATION_ERROR","cause":cause,"field":self.sums[j].name}))).collect::<Result<Vec<_>>>()?;
+        Ok(Cache {
+            columns,
+            totals,
+            exact,
+        })
     }
 }
 impl Session {
+    fn exact_sum(&self, j: usize, target: usize, t: &Trial) -> Option<Num> {
+        let bound = self.cache.exact[j]?;
+        let mut units = self.cache.totals[j].fixed_units(bound.places)?;
+        for (&row, inputs) in &t.inputs {
+            let old = if target < self.book.cols.len() {
+                if !inputs.contains_key(&target) {
+                    continue;
+                }
+                self.book.cols[target].number(row)?
+            } else {
+                if !t.computed.contains_key(&(row, target)) {
+                    continue;
+                }
+                self.cache.columns[target - self.book.cols.len()][row]
+            };
+            let new = self.number(row, target, t)?;
+            units += bound.units(new)? - bound.units(old)?;
+        }
+        Some(Num::input(units, bound.places))
+    }
     pub(crate) fn recalc(&self, t: &mut Trial) -> Result<()> {
         let b = &self.book;
         let mut e = engine();
@@ -160,11 +227,22 @@ impl Session {
             }
             sums.extend(dirty.range(b.end()..).copied());
         }
-        // Every affected SUM folds in original row order, including unchanged cached rows.
+        // Preserve logical summary counts even when identical folds share a result.
+        let mut shared = BTreeMap::new();
         for node in sums {
             let target = b.plan.sums[node - b.end()];
             let mut agg = formula::Aggregate::default();
             let op = &b.plan.aggregates[node - b.end()];
+            let key = (target, op.as_str());
+            if let Some(&value) = shared.get(&key) {
+                t.totals.insert(node, value);
+                continue;
+            }
+            if let Some(value) = self.exact_sum(node - b.end(), target, t) {
+                shared.insert(key, value);
+                t.totals.insert(node, value);
+                continue;
+            }
             for row in 0..b.rows {
                 if b.plan.types[target].is_some()
                     && let Some(n) = self.number(row, target, t)
@@ -179,6 +257,7 @@ impl Session {
                     |cause| json!({"code":"CALCULATION_ERROR","cause":cause,"field":b.field(node)}),
                 )?,
             );
+            shared.insert(key, t.totals[&node]);
         }
         Ok(())
     }

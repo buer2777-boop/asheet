@@ -1,0 +1,23 @@
+{
+ "start": "2026-12-26T08:57:49.312989+08:00",
+ "host": "Windows-11-10.0.26300-SP0",
+ "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+ "ram": 16908468224,
+ "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+ "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "commit": "12b020a2ed651f3b64dddadfdf9ef57fc3911b83",
+ "sqlite": "3.50.4",
+ "packages": {
+  "pandas": "3.0.2",
+  "duckdb": "2.0.1",
+  "openpyxl": "3.1.5",
+  "tiktoken": "0.13.0",
+  "psutil": "7.2.2"
+ },
+ "hashes": {
+  "asheet.exe": "a53590ac59d4cd5761aa7950705bdfe15a3cbfc0f05d598cb44c23356f805858",
+  "benchmark_v1.exe": "3f2bc3c0510eb73968d21c26e79bb9ca445f12c272f23078493627f87d4e03b6",
+  "Cargo.lock": "69ff810dac11d0c8df0528cb00351d562c42c7325196eca6ef4776cd95c383fd",
+  "engine.rs": "19f0172173b3294673f33204638e5a842350749a04c36f6d236ef32cf9794fbe"
+ }
+}
