@@ -1,4 +1,4 @@
-# ASheet v0.4.0
+# ASheet v0.5.0
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -6,7 +6,7 @@
 
 ASheet stores data, field definitions, and formulas in a single editable `.asheet` file. Agents can look up rows by primary key, select fields, calculate totals locally, and preview the effects of an edit before saving. This lets an agent send only the data it needs to the model.
 
-## Benchmark v1.1 results
+## ASheet v0.5.0 benchmark results
 
 On December 27, 2026, `gpt-6.1-terra` (medium reasoning) ran the same six office tasks with each of three toolsets. **All 18 trials passed without a correction. ASheet used the fewest model requests and tokens and had the shortest total elapsed time.**
 
@@ -18,9 +18,9 @@ On December 27, 2026, `gpt-6.1-terra` (medium reasoning) ran the same six office
 
 ASheet used 22.5% fewer tokens than CSV and 20.2% fewer than SQLite. Input counts include cached tokens. Elapsed time includes model latency and tool execution. A first pass can involve multiple requests, including clarification and verification.
 
-### Benchmark v1.0 vs. v1.1
+### ASheet v0.4.0 vs. v0.5.0
 
-Both engine builds report ASheet v0.4.0. The benchmark versions identify the test configurations. Each arrow runs from v1.0 (standardized tool instructions) to v1.1 (P0 field discovery). Totals include all six trials per toolset, including failures.
+The arrows compare the v0.4.0 baseline with the [field discovery build](https://github.com/buer2777-boop/asheet/commit/bcaf9c5) now designated v0.5.0. The second run took place before the version update, so both binaries reported 0.4.0. Their SHA-256 prefixes were `d7e641acd1dd` and `aca1ea5b1933`, respectively. Totals include all six trials per toolset, including failures.
 
 |Toolset|First passes|Final passes|Model requests|Total tokens|Time (s)|
 |---|---:|---:|---:|---:|---:|
@@ -30,9 +30,9 @@ Both engine builds report ASheet v0.4.0. The benchmark versions identify the tes
 
 ASheet made one more model request but used **30.2% fewer tokens** and took **17.3% less time**. In trial 12, the model called `profile()` twice to inspect region, batch, and channel values without printing the whole table. Token use fell from 70,867 to 23,713, accounting for 82.1% of ASheet’s net token savings.
 
-Both runs used the same model, task order, and budgets. The v1.1 build added `distinct()` and `profile()`, and all three toolsets received updated instructions. Each task ran once per toolset. These results describe the full workflow and cannot isolate the effect of a single API, measure engine speed alone, or establish a repeatable win rate.
+Both runs used the same model, task order, and budgets. The field discovery build added `distinct()` and `profile()`, and all three toolsets received updated instructions. Each task ran once per toolset. These results describe the full workflow and cannot isolate the effect of a single API, measure engine speed alone, or establish a repeatable win rate.
 
-[v1.1 report](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [Trial comparison (CSV)](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [v1.0 report](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [v1.0 trial 12 analysis](benchmarks/v1/next/balanced/reports/18/X2.md) · [Tasks](benchmarks/v1/next/plan-18.csv) · [Protocol](benchmarks/v1/next/balanced/README.md)
+[Field discovery report](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [Trial comparison (CSV)](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [Baseline report](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [Baseline trial 12 analysis](benchmarks/v1/next/balanced/reports/18/X2.md) · [Tasks](benchmarks/v1/next/plan-18.csv) · [Protocol](benchmarks/v1/next/balanced/README.md)
 
 [Field discovery design](specs/p0-field-discovery.md) · [Offline validation](specs/p0-field-discovery-validation.md) · [Python examples](python/README.md)
 

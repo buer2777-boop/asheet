@@ -1,4 +1,4 @@
-# ASheet v0.4.0
+# ASheet v0.5.0
 
 [English](README.md) · **简体中文**
 
@@ -6,7 +6,7 @@
 
 ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` 文件里。Agent 可以按主键和字段取数，在本地计算汇总，修改前只查看受影响的结果。这样，Agent 可以只把完成任务所需的数据传给模型。
 
-## 正式基准测试 v1.1
+## ASheet v0.5.0 正式基准测试
 
 2026-12-27，`gpt-6.1-terra`（medium）分别用三组工具完成相同的 6 道办公题。**本轮 18 项均首次通过。ASheet 的模型请求次数、总 Token 和累计耗时均为三组最低。**
 
@@ -18,9 +18,9 @@ ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` �
 
 本轮 ASheet 比 CSV 少用 22.5% 的总 Token，比 SQLite 少用 20.2%。输入包含缓存，耗时包含模型等待和工具执行。
 
-### 基准 v1.0 与 v1.1 对比
+### ASheet v0.4.0 与 v0.5.0 对比
 
-两轮引擎版本均为 ASheet v0.4.0。基准版本号用于区分测试配置，箭头从 v1.0（统一说明版）指向 v1.1（P0 字段探查版）。每组按全部六题统计，包含失败试次的消耗。
+箭头从 v0.4.0 基线指向现定为 v0.5.0 的[字段探查优化版](https://github.com/buer2777-boop/asheet/commit/bcaf9c5)。第二轮测试时尚未更新版本字段，所以两个程序都显示 0.4.0。两轮引擎文件的 SHA-256 前缀分别为 `d7e641acd1dd` 和 `aca1ea5b1933`。每组按全部六题统计，包含失败试次的消耗。
 
 |方案|首次通过数|严格通过数|模型请求|总 Token|耗时（秒）|
 |---|---:|---:|---:|---:|---:|
@@ -30,9 +30,9 @@ ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` �
 
 ASheet 多发了 1 次模型请求，总 Token 减少 **30.2%**，耗时减少 **17.3%**。第 12 项中，模型用两次 `profile()` 查询地区、批次和渠道的实际取值，避免打印整表。该题从 70,867 降至 23,713 Token，占 ASheet 净节省量的 82.1%。
 
-两轮使用相同模型、题序和预算。v1.1 使用的引擎新增 `distinct()` 和 `profile()`，同时更新了三组工具说明。每组每题只运行一次，无法单独归因于某个接口，也无法据此推断引擎性能或稳定胜率。
+两轮使用相同模型、题序和预算。优化后的引擎新增 `distinct()` 和 `profile()`，同时更新了三组工具说明。每组每题只运行一次，无法单独归因于某个接口，也无法据此推断引擎性能或稳定胜率。
 
-[v1.1 正式报告](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [逐题对比 CSV](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [v1.0 正式报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [v1.0 第 12 项分析](benchmarks/v1/next/balanced/reports/18/X2.md) · [题单](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
+[优化版正式报告](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [逐题对比 CSV](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [基线正式报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [基线第 12 项分析](benchmarks/v1/next/balanced/reports/18/X2.md) · [题单](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
 
 [字段探查技术方案](specs/p0-field-discovery.md) · [离线验证](specs/p0-field-discovery-validation.md) · [Python 接口示例](python/README.md)
 
