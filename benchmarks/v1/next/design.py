@@ -1,4 +1,4 @@
-"""Generate design-only pairing tables. No model, runner, or data imports."""
+"""Build independent 18 and 54 schedules. The old 42-row draft is archival."""
 
 import csv
 from pathlib import Path
@@ -59,13 +59,31 @@ CASES = [
 ]
 
 
-def export(n):
+def schedule(n):
     records = []
     groups = ("G1", "G4", "G6")
-    for i, (task, size, prompt) in enumerate(CASES[: n // 3]):
+    if n == 54:
+        prompts = {task: text for task, _, text in CASES}
+        for phase, order in (("A", "159672834"), ("B", "834167592")):
+            for i, num in enumerate(order):
+                j = i % 3
+                size = "SML"[(int(num) - 1) // 3]
+                task = "X" + str((int(num) - 1) % 3 + 1) if phase == "A" else "Y" + num
+                for g in groups[j:] + groups[:j]:
+                    records.append(
+                        [len(records) + 1, num + phase, g, size, task, prompts[task]]
+                    )
+        return records
+    assert n == 18
+    for i, (task, size, prompt) in enumerate(CASES[:6]):
         j = i % 3
         for g in groups[j:] + groups[:j]:
             records.append([len(records) + 1, i + 1, g, size, task, prompt])
+    return records
+
+
+def export(n):
+    records = schedule(n)
     with (OUT / f"plan-{n}.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["position", "block", "group", "size", "template", "user_prompt"])
@@ -75,4 +93,9 @@ def export(n):
 
 if __name__ == "__main__":
     assert len(set(t for t, _, _ in CASES)) == len(CASES) == 14
-    assert export(18) == export(42)[:18]
+    for n in (18, 54):
+        records = export(n)
+        assert len(records) == n
+        for i in range(0, n, 3):
+            assert len({r[-1] for r in records[i : i + 3]}) == 1
+            assert {r[2] for r in records[i : i + 3]} == {"G1", "G4", "G6"}

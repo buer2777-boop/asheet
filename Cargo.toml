@@ -12,27 +12,3 @@ tempfile = { version = "3", default-features = false }
 [profile.release]
 strip = true
 lto = "thin"
-
-[[example]]
-name = "measure"
-path = "benchmarks/measure.rs"
-
-[[example]]
-name = "format_m4"
-path = "benchmarks/m4/format.rs"
-
-[[example]]
-name = "preview"
-path = "benchmarks/preview.rs"
-
-[[example]]
-name = "benchmark_v1"
-path = "benchmarks/v1/engine.rs"
-
-[[example]]
-name = "reuse_v1"
-path = "benchmarks/v1/reuse.rs"
-
-[[example]]
-name = "b2_perf"
-path = "benchmarks/v1/b2/perf/direct.rs"
