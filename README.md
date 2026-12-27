@@ -6,6 +6,47 @@
 
 ASheet stores data, field definitions, and formulas in a single editable `.asheet` file. Agents can look up rows by primary key, select fields, calculate totals locally, and preview the effects of an edit before saving. This lets an agent send only the data it needs to the model.
 
+## Install for an agent
+
+The new commands require the `main` branch. The [v0.5.0 portable release](https://github.com/buer2777-boop/asheet/releases/tag/v0.5.0) predates them. With stable Rust, a native build toolchain and repository access, run the following once. From a local checkout, you can use `cargo install --path . --locked --bin asheet` instead.
+
+```sh
+cargo install --git https://github.com/buer2777-boop/asheet.git --branch main --locked --bin asheet
+asheet version --json
+```
+
+Check that `cli` includes `convert-v1`. From the project where your agent works, run one command. Make sure the agent can find `asheet` on PATH, then start a new session.
+
+|Agent|Command|Project skill|
+|---|---|---|
+|[Codex](https://developers.openai.com/codex/skills/)|`asheet agent install codex`|`.agents/skills/asheet/SKILL.md`|
+|[Claude Code](https://code.claude.com/docs/en/skills)|`asheet agent install claude`|`.claude/skills/asheet/SKILL.md`|
+|[OpenCode](https://opencode.ai/docs/skills/)|`asheet agent install opencode`|`.opencode/skills/asheet/SKILL.md`|
+
+The installer writes one [skill file](scripts/skills/asheet/SKILL.md) in the current project. It returns `installed` or `unchanged` and preserves local edits on `SKILL_CONFLICT`. Other agents can call the CLI directly.
+
+## Convert a table
+
+The [Rust converter](scripts/convert.rs) supports all six directions between UTF-8 CSV, XLSX and ASheet. It runs locally without Excel or Python. Use a new output path for each conversion.
+
+```sh
+asheet convert orders.csv orders.asheet --key id
+asheet convert orders.asheet review.xlsx --results
+asheet convert source.xlsx sales.csv --sheet Sales --safe
+```
+
+An agent can send one object to `asheet convert --json` on stdin and close the stream.
+
+```json
+{"input":"orders.xlsx","sheet":"Orders","output":"orders.asheet","key":"id"}
+```
+
+Read the JSON receipt on stdout, including `losses`. A nonzero exit returns a JSON error on stderr. For `SHEET_REQUIRED`, choose from `sheets`. For `OUTPUT_EXISTS`, choose another path.
+
+- ASheet imports need unique field names such as `product_id` without spaces. Columns default to strings. Omit `key` to generate a primary key or replace it with `"schema":"examples/sales-schema.json"` for [typed data](examples/sales-schema.json).
+- Set `results` to true for calculated ASheet columns. Formulas, summaries and formatting do not transfer. XLSX output uses text to preserve identifiers. Blank cells and empty strings may merge. For CSV intended for spreadsheet apps, `safe` prefixes formula-like strings with an apostrophe.
+- XLSX input reads stored values from one sheet. Select `sheet` for multi-sheet files. Formula and error cells stop conversion with their location. Use a values-only copy. Input is limited to 32 MiB, XLSX to 128 MiB declared uncompressed size and 2 million table cells. ASheet format limits also apply.
+
 ## ASheet v0.5.0 benchmark results
 
 On December 27, 2026, `gpt-6.1-terra` (medium reasoning) ran the same six office tasks with each of three toolsets. **All 18 trials passed without a correction. ASheet used the fewest model requests and tokens and had the shortest total elapsed time.**
@@ -32,9 +73,9 @@ ASheet made one more model request but used **30.2% fewer tokens** and took **17
 
 Both runs used the same model, task order, and budgets. The field discovery build added `distinct()` and `profile()`, and all three toolsets received updated instructions. Each task ran once per toolset. These results describe the full workflow and cannot isolate the effect of a single API, measure engine speed alone, or establish a repeatable win rate.
 
-[Field discovery report](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [Trial comparison (CSV)](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [Baseline report](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [Baseline trial 12 analysis](benchmarks/v1/next/balanced/reports/18/X2.md) · [Tasks](benchmarks/v1/next/plan-18.csv) · [Protocol](benchmarks/v1/next/balanced/README.md)
+[Field discovery report](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [Trial comparison (CSV)](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [Baseline report](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [Baseline trial 12 analysis](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/next/balanced/reports/18/X2.md) · [Tasks](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/next/plan-18.csv) · [Protocol](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/next/balanced/README.md)
 
-[Field discovery design](specs/p0-field-discovery.md) · [Offline validation](specs/p0-field-discovery-validation.md) · [Python examples](python/README.md)
+[Field discovery design](specs/p0-field-discovery.md) · [Offline validation](https://github.com/buer2777-boop/asheet/blob/v0.5.0/specs/p0-field-discovery-validation.md) · [Python examples](python/README.md)
 
 ## Example spreadsheet
 
@@ -102,7 +143,7 @@ Run this script in the Windows portable package directory to check that an agent
 
 The script previews a change to Product B from 200 units to 180. At CNY 30 per unit, revenue for that row falls from 6,000.00 to 5,400.00 and total revenue falls from 20,000.00 to 19,400.00. The script then reads the original row again and checks the file hash. Look for `"sourceUnchanged": true` in the output.
 
-[File format](specs/asheet-0.2.md) · [Agent request protocol](specs/m2.md) · [Commit and undo](specs/m3.md) · [Python integration](python/README.md)
+[File format](specs/asheet-0.2.md) · [Agent request protocol](specs/m2.md) · [Commit and undo](specs/m3.md) · [Decimal arithmetic](specs/decimal-v1.md) · [Tide protocol](specs/m4.md) · [Tide adapter](adapters/tide/README.md) · [Python integration](python/README.md)
 
 ## License
 

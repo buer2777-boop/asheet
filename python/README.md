@@ -1,6 +1,6 @@
 # ASheet Python 封装 · B2-2
 
-按 [B2 接口冻结稿](../benchmarks/v1/B2-PYTHON-API.md) 实现普通本地模式。需要 Python 3.11+ 和支持受控工作簿的 `asheet session`。只用标准库。在仓库根目录运行以下 PowerShell 命令，示例使用独立数据目录。
+按 [B2 接口冻结稿](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/B2-PYTHON-API.md) 实现普通本地模式。需要 Python 3.11+ 和支持受控工作簿的 `asheet session`。只用标准库。在仓库根目录运行以下 PowerShell 命令，示例使用独立数据目录。
 
 ```powershell
 cargo build --release
@@ -53,4 +53,4 @@ python -W error::ResourceWarning -m unittest discover -s python/tests -v
 
 ## 受控接入
 
-[B2-3 宿主](../benchmarks/v1/b2/README.md) 负责受控通道、授权、预算、产物留存和三级审计。宿主在隔离运行时中替换本地会话，提供内部 `request(request, *, reason)` 与 `close()`，校验原生请求，禁止沙箱调用本地启动路径。普通本地入口沿用操作系统身份，不能用作评测权限边界。
+[B2-3 宿主](https://github.com/buer2777-boop/asheet/blob/v0.5.0/benchmarks/v1/b2/README.md) 负责受控通道、授权、预算、产物留存和三级审计。宿主在隔离运行时中替换本地会话，提供内部 `request(request, *, reason)` 与 `close()`，校验原生请求，禁止沙箱调用本地启动路径。普通本地入口沿用操作系统身份，不能用作评测权限边界。
