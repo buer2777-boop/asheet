@@ -100,17 +100,48 @@ fn explicit_sheet_and_formula_guard() {
 fn project_skills() {
     let tmp = tempfile::tempdir().unwrap();
     let d = tmp.path();
-    for (name, folder) in [
-        ("codex", ".agents"),
-        ("claude", ".claude"),
-        ("opencode", ".opencode"),
+    for (args, folder) in [
+        (&["agent", "install"][..], ".agents/skills"),
+        (
+            &[
+                "agent",
+                "install",
+                "--skills-dir",
+                "./project/custom skills",
+            ][..],
+            "project/custom skills",
+        ),
     ] {
-        let args = ["agent", "install", name];
-        assert_eq!(invoke(d, &args, "", true)["status"], "installed");
-        assert_eq!(invoke(d, &args, "", true)["status"], "unchanged");
-        let path = d.join(folder).join("skills/asheet/SKILL.md");
+        assert_eq!(invoke(d, args, "", true)["status"], "installed");
+        assert_eq!(invoke(d, args, "", true)["status"], "unchanged");
+        let path = d.join(folder).join("asheet/SKILL.md");
+        assert_eq!(
+            fs::read_to_string(&path).unwrap(),
+            include_str!("../scripts/skills/asheet/SKILL.md").replace("\r\n", "\n")
+        );
         fs::write(&path, "custom").unwrap();
-        assert_eq!(invoke(d, &args, "", false)["code"], "SKILL_CONFLICT");
+        assert_eq!(invoke(d, args, "", false)["code"], "SKILL_CONFLICT");
         assert_eq!(fs::read_to_string(path).unwrap(), "custom");
     }
+}
+
+#[test]
+fn skill_destination_stays_in_project() {
+    let tmp = tempfile::tempdir().unwrap();
+    let d = tmp.path();
+    let absolute = d.join("absolute");
+    for dir in ["", "..", "nested/../../other", absolute.to_str().unwrap()] {
+        assert_eq!(
+            invoke(d, &["agent", "install", "--skills-dir", dir], "", false)["code"],
+            "INVALID_DIRECTORY"
+        );
+    }
+    assert!(!d.join("nested").exists());
+    assert!(!absolute.exists());
+    assert!(
+        invoke(d, &["version", "--json"], "", true)["cli"]
+            .as_array()
+            .unwrap()
+            .contains(&serde_json::json!("agent-install-v2"))
+    );
 }

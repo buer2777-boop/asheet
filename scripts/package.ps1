@@ -3,12 +3,13 @@ param([string]$OutputDir = 'dist')
 $ErrorActionPreference = 'Stop'
 cargo build --locked --release
 if ($LASTEXITCODE) { throw 'Build failed' }
-$stage = Join-Path $OutputDir 'asheet-win-x64'
+# Isolate each build from files left by older releases.
+$stage = Join-Path $OutputDir ("stage-" + [guid]::NewGuid().ToString("N"))
 $archive = Join-Path $OutputDir 'asheet-win-x64.zip'
 $licenses = Join-Path $stage 'licenses'
 New-Item -ItemType Directory -Force $licenses | Out-Null
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { 'target' }
-Copy-Item "$target/release/asheet.exe", scripts/skills/asheet/SKILL.md, examples/sales.asheet, examples/sales-en.asheet, examples/sales-schema.json, specs/m4.md, specs/m3.md, scripts/m3-smoke.ps1, tests/sales.json, specs/decimal-v1.md, specs/m2.md, scripts/m2-smoke.ps1, scripts/smoke.ps1 -Destination $stage
+Copy-Item "$target/release/asheet.exe", scripts/skills/asheet/SKILL.md, examples/sales.asheet, examples/sales-en.asheet, examples/sales-schema.json, specs/m3.md, scripts/m3-smoke.ps1, tests/sales.json, specs/decimal-v1.md, specs/m2.md, scripts/m2-smoke.ps1, scripts/smoke.ps1 -Destination $stage
 (Get-Content specs/asheet-0.2.md -Raw).Replace('../examples/', './').Replace('../tests/', './') | Set-Content "$stage/asheet-0.2.md" -Encoding utf8
 $rustDocs = Join-Path (rustc --print sysroot) 'share/doc/rust'
 Copy-Item "$rustDocs/COPYRIGHT-library.html" $licenses

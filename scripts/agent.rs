@@ -2,15 +2,23 @@ use asheet::{Result, io_error};
 use serde_json::{Value, json};
 use std::{fs, io::Write, path::Path};
 
-pub fn install(client: &str) -> Result<Value> {
-    let root = match client {
-        "codex" => ".agents",
-        "claude" => ".claude",
-        "opencode" => ".opencode",
-        _ => return Err(super::usage()),
-    };
+pub fn install(skills_dir: &str) -> Result<Value> {
+    use std::path::Component;
+    let root = Path::new(skills_dir);
+    if !root
+        .components()
+        .any(|part| matches!(part, Component::Normal(_)))
+        || root
+            .components()
+            .any(|part| !matches!(part, Component::Normal(_) | Component::CurDir))
+    {
+        return Err(json!({"code":"INVALID_DIRECTORY","path":root}));
+    }
     let mut dir = Path::new(".").to_owned();
-    for part in [root, "skills", "asheet"] {
+    for part in root.join("asheet").components() {
+        if part == Component::CurDir {
+            continue;
+        }
         dir.push(part);
         if let Err(e) = fs::create_dir(&dir)
             && e.kind() != std::io::ErrorKind::AlreadyExists
@@ -37,5 +45,5 @@ pub fn install(client: &str) -> Result<Value> {
         }
         Err(e) => return Err(io_error(e.error)),
     };
-    Ok(json!({"client":client,"path":path,"status":status}))
+    Ok(json!({"path":path,"status":status}))
 }

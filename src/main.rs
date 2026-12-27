@@ -11,7 +11,7 @@ mod agent;
 mod convert;
 
 fn usage() -> Value {
-    json!({"code":"USAGE","reason":"agent install codex|claude|opencode | convert INPUT OUTPUT [--sheet NAME] [--key FIELD | --schema PATH] [--results] [--safe] | convert --json | validate FILE | calculate FILE | save-as FILE DEST | describe FILE_OR_BOOK | request [FILE] | session [FILE] | import FILE --book ID | preview-import FILE --book ID --revision N | import-csv FILE --schema JSON_FILE --book ID | export ID DEST [--revision N] [--csv] [--results] [--safe] | version --json"})
+    json!({"code":"USAGE","reason":"agent install [--skills-dir PROJECT_RELATIVE_PATH] | convert INPUT OUTPUT [--sheet NAME] [--key FIELD | --schema PATH] [--results] [--safe] | convert --json | validate FILE | calculate FILE | save-as FILE DEST | describe FILE_OR_BOOK | request [FILE] | session [FILE] | import FILE --book ID | preview-import FILE --book ID --revision N | import-csv FILE --schema JSON_FILE --book ID | export ID DEST [--revision N] [--csv] [--results] [--safe] | version --json"})
 }
 fn serve(mut request: impl FnMut(&Value) -> Result<Value>) -> Result<()> {
     const MAX: usize = 1 << 20;
@@ -105,10 +105,11 @@ fn run() -> Result<Value> {
         .collect::<Result<_>>()?;
     let args = args.iter().map(String::as_str).collect::<Vec<_>>();
     match args.as_slice() {
-        ["agent", "install", client] => agent::install(client),
+        ["agent", "install"] => agent::install(".agents/skills"),
+        ["agent", "install", "--skills-dir", dir] => agent::install(dir),
         ["convert", args @ ..] => convert::run(args),
         ["version", "--json"] => Ok(
-            json!({"version":env!("CARGO_PKG_VERSION"),"cli":["convert-v1","agent-install-v1"],"protocol":"m3-v1","capabilities":["receipt","head"],"fileProtocol":"m2-v1","formats":["0.2"],"calculations":["decimal-v1"],"sqlite":rusqlite::version()}),
+            json!({"version":env!("CARGO_PKG_VERSION"),"cli":["convert-v1","agent-install-v2"],"protocol":"m3-v1","capabilities":["receipt","head"],"fileProtocol":"m2-v1","formats":["0.2"],"calculations":["decimal-v1"],"sqlite":rusqlite::version()}),
         ),
         ["request"] => {
             let req = read_json(std::io::stdin())?;

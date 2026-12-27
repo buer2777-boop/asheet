@@ -2,13 +2,15 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**A spreadsheet engine for AI agents**
+**ASheet is an independent, token-efficient spreadsheet engine for AI agents.**
 
-ASheet stores data, field definitions, and formulas in a single editable `.asheet` file. Agents can look up rows by primary key, select fields, calculate totals locally, and preview the effects of an edit before saving. This lets an agent send only the data it needs to the model.
+Any agent that can run local commands can use the CLI and JSON interface. ASheet filters rows, calculates formulas and previews edits locally so the model only needs the relevant results. Python bindings and project skills are optional.
+
+For example, use `profile` to inspect product names in a sales table, then `find` to retrieve only the quantity and price for one product. When `complete` is `false`, the sample omits some distinct values.
 
 ## Ask your agent to install ASheet
 
-Send this prompt to Codex, Claude Code, OpenCode or another agent that can run local commands.
+Send this prompt to any agent that can run local commands.
 
 > Install ASheet v0.6.0 for this project from https://github.com/buer2777-boop/asheet/releases/tag/v0.6.0 and use the matching release assets. On Windows x64, download the portable ZIP and verify its SHA-256. On other platforms, build from the tag with Cargo. Make `asheet` available to this project. If you support project skills, install the supplied `SKILL.md` under `asheet/` in your project skills directory, preserving local edits. Run `asheet version --json`, check for version 0.6.0 and `convert-v1`, and report the installation path and verification result.
 
@@ -17,6 +19,8 @@ The portable ZIP includes the [skill file](scripts/skills/asheet/SKILL.md). Agen
 ```sh
 cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.0 --locked --bin asheet
 ```
+
+For builds from `main` that report `agent-install-v2` in `asheet version --json`, run `asheet agent install` in the project root. It writes `.agents/skills/asheet/SKILL.md`. Pass `--skills-dir path/to/skills` to choose another project-relative skills directory. This replaces client-name arguments. With the published v0.6.0 binary, copy the skill file as described above.
 
 ## Convert a table
 
@@ -138,7 +142,7 @@ Run this script in the Windows portable package directory to check that an agent
 
 The script previews a change to Product B from 200 units to 180. At CNY 30 per unit, revenue for that row falls from 6,000.00 to 5,400.00 and total revenue falls from 20,000.00 to 19,400.00. The script then reads the original row again and checks the file hash. Look for `"sourceUnchanged": true` in the output.
 
-[File format](specs/asheet-0.2.md) · [Agent request protocol](specs/m2.md) · [Commit and undo](specs/m3.md) · [Decimal arithmetic](specs/decimal-v1.md) · [Tide protocol](specs/m4.md) · [Tide adapter](adapters/tide/README.md) · [Python integration](python/README.md)
+[File format](specs/asheet-0.2.md) · [Agent request protocol](specs/m2.md) · [Commit and undo](specs/m3.md) · [Decimal arithmetic](specs/decimal-v1.md) · [Development guidelines](CONTRIBUTING.md) · [Python integration](python/README.md)
 
 ## License
 

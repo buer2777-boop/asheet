@@ -2,13 +2,15 @@
 
 [English](README.md) · **简体中文**
 
-**面向 AI Agent 的电子表格引擎**
+**ASheet 是面向所有 AI Agent 的独立电子表格引擎，目标是减少 Token 消耗和任务耗时。**
 
-ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` 文件里。Agent 可以按主键和字段取数，在本地计算汇总，修改前只查看受影响的结果。这样，Agent 可以只把完成任务所需的数据传给模型。
+任何能调用本地命令的 Agent 都可以通过 CLI 和 JSON 使用 ASheet。引擎在本地完成筛选、计算和修改预览，模型只需读取与任务相关的结果。Python 接口和项目技能均为可选项。
+
+例如，要了解销售表中有哪些产品，可以先用 `profile` 检查取值范围和完整性，再用 `find` 仅读取所需产品的销量与单价。若 `complete` 为 `false`，返回的样本不能代表全部取值。
 
 ## 让 Agent 安装 ASheet
 
-把下面这段话发给 Codex、Claude Code、OpenCode 或其他能运行本地命令的 Agent。
+把下面这段话发给能运行本地命令的 Agent。
 
 > 请为当前项目安装 ASheet v0.6.0。打开 https://github.com/buer2777-boop/asheet/releases/tag/v0.6.0 获取发布文件。Windows x64 下载便携包并核对 SHA-256，其他平台用 Cargo 从该标签构建。确保当前项目可以调用 `asheet`。如果支持项目技能，请将随附的 `SKILL.md` 安装到你使用的项目技能目录下的 `asheet/`，保留已有自定义内容。运行 `asheet version --json`，确认版本是 0.6.0 且包含 `convert-v1`，然后报告安装位置和验证结果。
 
@@ -17,6 +19,8 @@ ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` �
 ```sh
 cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.0 --locked --bin asheet
 ```
+
+从当前 `main` 构建时，若 `asheet version --json` 的 `cli` 包含 `agent-install-v2`，可在项目根目录运行 `asheet agent install`，默认写入 `.agents/skills/asheet/SKILL.md`。使用 `--skills-dir path/to/skills` 可指定项目内的技能目录。该命令替代按客户端名称安装的旧语法。已发布的 v0.6.0 可按上面的提示直接复制技能文件。
 
 ## 转换表格
 
@@ -138,7 +142,7 @@ cargo build --release --locked
 
 脚本将产品 B 的销量从 200 件试改为 180 件。单价为 30 元，预览中该行收入从 6,000.00 元降至 5,400.00 元，整表总收入从 20,000.00 元降至 19,400.00 元。脚本随后重读原始行并校验文件哈希。输出中的 `"sourceUnchanged": true` 表示原文件未改动。
 
-[文件格式](specs/asheet-0.2.md) · [Agent 请求协议](specs/m2.md) · [提交与撤销](specs/m3.md) · [十进制计算](specs/decimal-v1.md) · [潮汐协议](specs/m4.md) · [潮汐适配器](adapters/tide/README.md) · [Python 接入](python/README.md)
+[文件格式](specs/asheet-0.2.md) · [Agent 请求协议](specs/m2.md) · [提交与撤销](specs/m3.md) · [十进制计算](specs/decimal-v1.md) · [开发规范](CONTRIBUTING.md) · [Python 接入](python/README.md)
 
 ## 许可
 
