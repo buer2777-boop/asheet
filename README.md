@@ -1,42 +1,44 @@
-# ASheet
+# ASheet v0.4.0
 
-**为Agent设计的高效且节能的电子表格**
+**English** · [简体中文](README.zh-CN.md)
 
-ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` 文件里。Agent 可以按主键和字段取数，在本地计算汇总，修改前只查看受影响的结果。这里的「节能」指减少传给模型和由模型生成的 Token。
+**A spreadsheet engine for AI agents**
 
-## P0 正式基准测试
+ASheet stores data, field definitions, and formulas in a single editable `.asheet` file. Agents can look up rows by primary key, select fields, calculate totals locally, and preview the effects of an edit before saving. This lets an agent send only the data it needs to the model.
 
-2026-12-27，`gpt-6.1-terra`（medium）分别用三组工具完成相同的 6 道办公题。**本轮 18 项均首次通过。ASheet 的模型请求次数、总 Token 和累计耗时均为三组最低。**
+## Benchmark v1.1 results
 
-|方案|首次通过|严格通过|模型请求|输入 Token|输出 Token|总 Token|耗时（秒）|
+On December 27, 2026, `gpt-6.1-terra` (medium reasoning) ran the same six office tasks with each of three toolsets. **All 18 trials passed without a correction. ASheet used the fewest model requests and tokens and had the shortest total elapsed time.**
+
+|Toolset|First pass|Final pass|Model requests|Input tokens|Output tokens|Total tokens|Time (s)|
 |---|---:|---:|---:|---:|---:|---:|---:|
 |ASheet|6/6|6/6|17|130,501|2,496|132,997|211.66|
 |CSV + Python|6/6|6/6|22|167,730|3,989|171,719|305.57|
 |SQLite + SQL|6/6|6/6|22|163,606|2,960|166,566|307.85|
 
-本轮 ASheet 比 CSV 少用 22.5% 的总 Token，比 SQLite 少用 20.2%。输入包含缓存，耗时包含模型等待和工具执行。
+ASheet used 22.5% fewer tokens than CSV and 20.2% fewer than SQLite. Input counts include cached tokens. Elapsed time includes model latency and tool execution. A first pass can involve multiple requests, including clarification and verification.
 
-### 与上一轮对比
+### Benchmark v1.0 vs. v1.1
 
-箭头左侧是上一轮统一说明版，右侧是本轮 P0。每组按全部六题统计，包含失败试次的消耗。
+Both engine builds report ASheet v0.4.0. The benchmark versions identify the test configurations. Each arrow runs from v1.0 (standardized tool instructions) to v1.1 (P0 field discovery). Totals include all six trials per toolset, including failures.
 
-|方案|首次通过数|严格通过数|模型请求|总 Token|耗时（秒）|
+|Toolset|First passes|Final passes|Model requests|Total tokens|Time (s)|
 |---|---:|---:|---:|---:|---:|
 |ASheet|6 → 6|6 → 6|16 → 17|190,453 → 132,997|255.90 → 211.66|
 |CSV + Python|4 → 6|5 → 6|25 → 22|191,594 → 171,719|328.24 → 305.57|
 |SQLite + SQL|4 → 6|5 → 6|19 → 22|164,515 → 166,566|211.97 → 307.85|
 
-ASheet 多发了 1 次模型请求，总 Token 减少 **30.2%**，耗时减少 **17.3%**。第 12 项中，模型用两次 `profile()` 查询地区、批次和渠道的实际取值，避免打印整表。该题从 70,867 降至 23,713 Token，占 ASheet 净节省量的 82.1%。
+ASheet made one more model request but used **30.2% fewer tokens** and took **17.3% less time**. In trial 12, the model called `profile()` twice to inspect region, batch, and channel values without printing the whole table. Token use fell from 70,867 to 23,713, accounting for 82.1% of ASheet’s net token savings.
 
-两轮使用相同模型、题序和预算。P0 新增 `distinct()` 和 `profile()`，同时更新了三组工具说明。每组每题只运行一次，无法单独归因于某个接口，也无法据此推断引擎性能或稳定胜率。
+Both runs used the same model, task order, and budgets. The v1.1 build added `distinct()` and `profile()`, and all three toolsets received updated instructions. Each task ran once per toolset. These results describe the full workflow and cannot isolate the effect of a single API, measure engine speed alone, or establish a repeatable win rate.
 
-[本轮正式报告](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [逐题对比 CSV](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [上轮报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [上轮第 12 项分析](benchmarks/v1/next/balanced/reports/18/X2.md) · [题单](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
+[v1.1 report](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [Trial comparison (CSV)](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [v1.0 report](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [v1.0 trial 12 analysis](benchmarks/v1/next/balanced/reports/18/X2.md) · [Tasks](benchmarks/v1/next/plan-18.csv) · [Protocol](benchmarks/v1/next/balanced/README.md)
 
-[字段探查技术方案](specs/p0-field-discovery.md) · [离线验证](specs/p0-field-discovery-validation.md) · [Python 接口示例](python/README.md)
+[Field discovery design](specs/p0-field-discovery.md) · [Offline validation](specs/p0-field-discovery-validation.md) · [Python examples](python/README.md)
 
-## ASheet 文件示例
+## Example spreadsheet
 
-下面是完整的 [sales.asheet](examples/sales.asheet)。`@schema` 定义字段和主键，`@data` 存放 CSV 记录，最后两段分别定义每行收入和整表总收入。
+The complete [sales.asheet](examples/sales.asheet) file below uses `@schema` to declare fields and a primary key, `@data` for CSV rows, `@formula` for revenue per row, and `@summary` for total revenue. The product names match the sample file.
 
 ```text
 @version 0.2
@@ -58,29 +60,29 @@ revenue = quantity * price
 total_revenue = SUM(revenue)
 ```
 
-引擎根据输入复算收入。主键是字符串，因此 `002` 会保留前导零。
+The engine calculates revenue from quantity and price. The primary key is a string, so `002` keeps its leading zeros.
 
-| 编号 | 产品 | 销量（件） | 单价（元） | 收入（元） |
+| ID | Product | Units sold | Unit price (CNY) | Revenue (CNY) |
 | --- | --- | ---: | ---: | ---: |
 | 001 | 产品 A | 100 | 20.00 | 2,000.00 |
 | 002 | 产品 B | 200 | 30.00 | 6,000.00 |
 | 003 | 产品 C | 300 | 40.00 | 12,000.00 |
-| | **合计** | | | **20,000.00** |
+| | **Total** | | | **20,000.00** |
 
-## 快速开始
+## Quick start
 
-### 使用 Windows x64 便携包
+### Windows x64 portable package
 
-解压 `asheet-win-x64.zip`，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
+Extract `asheet-win-x64.zip` and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
 
 ```powershell
 .\asheet.exe validate .\sales.asheet
 .\asheet.exe calculate .\sales.asheet
 ```
 
-### 从源码运行
+### Build from source
 
-在仓库根目录执行以下命令。Windows x64 构建需要 Rust stable、MSVC x64、Windows SDK 和 PowerShell 7。
+Run these commands from the repository root. The Windows x64 build requires stable Rust, MSVC x64, the Windows SDK, and PowerShell 7.
 
 ```powershell
 cargo build --release --locked
@@ -88,14 +90,20 @@ cargo build --release --locked
 .\target\release\asheet.exe calculate .\examples\sales.asheet
 ```
 
-两种方式的计算结果都应包含 `"summary":{"total_revenue":"20000.00"}`。JSON 中的精确数值以字符串传递，以免调用方在解析时丢失精度。
+In either case, the calculation output should include `"summary":{"total_revenue":"20000.00"}`. ASheet encodes exact numbers as JSON strings to preserve precision.
 
-### 试算一次修改
+### Optional check: preview an edit without saving
 
-在便携包目录运行 `.\m2-smoke.ps1`，将产品 B 的销量从 200 件试改为 180 件。单价为 30 元，因此预览中的总收入从 20,000.00 元降至 19,400.00 元，源文件保持不变。
+Run this script in the Windows portable package directory to check that an agent can inspect the effect of an edit before committing it.
 
-[文件格式](specs/asheet-0.2.md) · [Agent 请求协议](specs/m2.md) · [提交与撤销](specs/m3.md) · [Python 接入](python/README.md)
+```powershell
+.\m2-smoke.ps1
+```
 
-## 许可
+The script previews a change to product B from 200 units to 180. At CNY 30 per unit, revenue for that row falls from 6,000.00 to 5,400.00 and total revenue falls from 20,000.00 to 19,400.00. The script then reads the original row again and checks the file hash. Look for `"sourceUnchanged": true` in the output.
 
-仓库目前未声明 ASheet 主项目的开源许可证。便携包中的第三方依赖许可仅适用于相应依赖。
+[File format](specs/asheet-0.2.md) · [Agent request protocol](specs/m2.md) · [Commit and undo](specs/m3.md) · [Python integration](python/README.md)
+
+## License
+
+This repository does not currently specify an open-source license for ASheet itself. The licenses in the portable package apply only to the corresponding third-party dependencies.
