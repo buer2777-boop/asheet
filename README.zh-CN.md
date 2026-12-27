@@ -1,4 +1,4 @@
-# ASheet v0.5.0
+# ASheet v0.6.0
 
 [English](README.md) · **简体中文**
 
@@ -6,24 +6,17 @@
 
 ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` 文件里。Agent 可以按主键和字段取数，在本地计算汇总，修改前只查看受影响的结果。这样，Agent 可以只把完成任务所需的数据传给模型。
 
-## 为 Agent 快速安装
+## 让 Agent 安装 ASheet
 
-新命令需要从 `main` 分支安装。[v0.5.0 便携包](https://github.com/buer2777-boop/asheet/releases/tag/v0.5.0) 尚未包含这些命令。准备好稳定版 Rust、本机编译工具链和仓库访问权限后，执行一次以下命令。已有本地源码时，也可以在仓库根目录运行 `cargo install --path . --locked --bin asheet`。
+把下面这段话发给 Codex、Claude Code、OpenCode 或其他能运行本地命令的 Agent。
+
+> 请为当前项目安装 ASheet v0.6.0。打开 https://github.com/buer2777-boop/asheet/releases/tag/v0.6.0 获取发布文件。Windows x64 下载便携包并核对 SHA-256，其他平台用 Cargo 从该标签构建。确保当前项目可以调用 `asheet`。如果支持项目技能，请将随附的 `SKILL.md` 安装到你使用的项目技能目录下的 `asheet/`，保留已有自定义内容。运行 `asheet version --json`，确认版本是 0.6.0 且包含 `convert-v1`，然后报告安装位置和验证结果。
+
+[技能说明](scripts/skills/asheet/SKILL.md)随便携包提供。无技能目录的 Agent 可直接使用 CLI。源码安装需要 Rust 和本机编译工具链。
 
 ```sh
-cargo install --git https://github.com/buer2777-boop/asheet.git --branch main --locked --bin asheet
-asheet version --json
+cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.0 --locked --bin asheet
 ```
-
-确认返回的 `cli` 包含 `convert-v1`。进入 Agent 工作的项目根目录，按需执行下表中的一条命令。确保 Agent 能从 PATH 找到 `asheet`，然后开启新会话。
-
-|Agent|安装命令|项目内的技能文件|
-|---|---|---|
-|[Codex](https://developers.openai.com/codex/skills/)|`asheet agent install codex`|`.agents/skills/asheet/SKILL.md`|
-|[Claude Code](https://code.claude.com/docs/en/skills)|`asheet agent install claude`|`.claude/skills/asheet/SKILL.md`|
-|[OpenCode](https://opencode.ai/docs/skills/)|`asheet agent install opencode`|`.opencode/skills/asheet/SKILL.md`|
-
-安装命令仅在当前项目写入一份[技能说明](scripts/skills/asheet/SKILL.md)，返回 `installed` 或 `unchanged`。已有内容不同则返回 `SKILL_CONFLICT` 并保留原文件。其他 Agent 可直接调用 CLI。
 
 ## 转换表格
 
@@ -48,6 +41,8 @@ Agent 可以向 `asheet convert --json` 的标准输入写入一个对象，然�
 - XLSX 读取单张表的存储值，多表时用 `sheet` 指定。遇到公式或错误单元格会停止并报告位置，可改用仅含值的副本。输入上限为 32 MiB，XLSX 声明解压大小上限为 128 MiB，表格最多 200 万个单元格。ASheet 自身格式限制仍适用。
 
 ## ASheet v0.5.0 正式基准测试
+
+以下成绩来自 v0.5.0。v0.6.0 尚未进行正式基准测试。 [基准测试归档](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
 
 2026-12-27，`gpt-6.1-terra`（medium）分别用三组工具完成相同的 6 道办公题。**本轮 18 项均首次通过。ASheet 的模型请求次数、总 Token 和累计耗时均为三组最低。**
 
@@ -114,7 +109,7 @@ total_revenue = SUM(revenue)
 
 ### 使用 Windows x64 便携包
 
-下载并解压 [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-win-x64.zip)，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
+下载并解压 [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip.sha256))，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
 
 ```powershell
 .\asheet.exe validate .\sales.asheet

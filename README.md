@@ -1,4 +1,4 @@
-# ASheet v0.5.0
+# ASheet v0.6.0
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -6,24 +6,17 @@
 
 ASheet stores data, field definitions, and formulas in a single editable `.asheet` file. Agents can look up rows by primary key, select fields, calculate totals locally, and preview the effects of an edit before saving. This lets an agent send only the data it needs to the model.
 
-## Install for an agent
+## Ask your agent to install ASheet
 
-The new commands require the `main` branch. The [v0.5.0 portable release](https://github.com/buer2777-boop/asheet/releases/tag/v0.5.0) predates them. With stable Rust, a native build toolchain and repository access, run the following once. From a local checkout, you can use `cargo install --path . --locked --bin asheet` instead.
+Send this prompt to Codex, Claude Code, OpenCode or another agent that can run local commands.
+
+> Install ASheet v0.6.0 for this project from https://github.com/buer2777-boop/asheet/releases/tag/v0.6.0 and use the matching release assets. On Windows x64, download the portable ZIP and verify its SHA-256. On other platforms, build from the tag with Cargo. Make `asheet` available to this project. If you support project skills, install the supplied `SKILL.md` under `asheet/` in your project skills directory, preserving local edits. Run `asheet version --json`, check for version 0.6.0 and `convert-v1`, and report the installation path and verification result.
+
+The portable ZIP includes the [skill file](scripts/skills/asheet/SKILL.md). Agents without skills support can use the CLI directly. Source installation requires Rust and a native build toolchain.
 
 ```sh
-cargo install --git https://github.com/buer2777-boop/asheet.git --branch main --locked --bin asheet
-asheet version --json
+cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.0 --locked --bin asheet
 ```
-
-Check that `cli` includes `convert-v1`. From the project where your agent works, run one command. Make sure the agent can find `asheet` on PATH, then start a new session.
-
-|Agent|Command|Project skill|
-|---|---|---|
-|[Codex](https://developers.openai.com/codex/skills/)|`asheet agent install codex`|`.agents/skills/asheet/SKILL.md`|
-|[Claude Code](https://code.claude.com/docs/en/skills)|`asheet agent install claude`|`.claude/skills/asheet/SKILL.md`|
-|[OpenCode](https://opencode.ai/docs/skills/)|`asheet agent install opencode`|`.opencode/skills/asheet/SKILL.md`|
-
-The installer writes one [skill file](scripts/skills/asheet/SKILL.md) in the current project. It returns `installed` or `unchanged` and preserves local edits on `SKILL_CONFLICT`. Other agents can call the CLI directly.
 
 ## Convert a table
 
@@ -48,6 +41,8 @@ Read the JSON receipt on stdout, including `losses`. A nonzero exit returns a JS
 - XLSX input reads stored values from one sheet. Select `sheet` for multi-sheet files. Formula and error cells stop conversion with their location. Use a values-only copy. Input is limited to 32 MiB, XLSX to 128 MiB declared uncompressed size and 2 million table cells. ASheet format limits also apply.
 
 ## ASheet v0.5.0 benchmark results
+
+These results cover v0.5.0. The formal benchmark has yet to run on v0.6.0. [Benchmark archive](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
 
 On December 27, 2026, `gpt-6.1-terra` (medium reasoning) ran the same six office tasks with each of three toolsets. **All 18 trials passed without a correction. ASheet used the fewest model requests and tokens and had the shortest total elapsed time.**
 
@@ -114,7 +109,7 @@ For Product B, 200 units at CNY 30 each yield CNY 6,000. The ID stays `002` beca
 
 ### Windows x64 portable package
 
-Download and extract [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-win-x64.zip) and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
+Download and extract [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip.sha256)) and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
 
 ```powershell
 .\asheet.exe validate .\sales-en.asheet

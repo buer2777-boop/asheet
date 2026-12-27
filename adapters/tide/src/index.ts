@@ -159,7 +159,7 @@ export class ASheet {
   async version() {
     const v = await this.run(['version', '--json']);
     if (
-      !/^0\.4\.\d+$/.test(v.version) ||
+      !/^0\.[456]\.\d+$/.test(v.version) ||
       v.protocol !== 'm3-v1' ||
       v.fileProtocol !== 'm2-v1' ||
       !Array.isArray(v.formats) ||

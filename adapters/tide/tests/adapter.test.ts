@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { ASheet, EngineError } from '../src/index';
 
-const executable = resolve('../../target/release/asheet.exe');
+const executable = resolve(process.env.CARGO_TARGET_DIR || '../../target', 'release/asheet.exe');
 const sales = resolve('../../examples/sales.asheet');
 const book = '销售';
 let home: string, sdk: ASheet;
