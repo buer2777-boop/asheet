@@ -73,7 +73,7 @@ total_revenue = SUM(revenue)
 
 ### 使用 Windows x64 便携包
 
-解压 `asheet-win-x64.zip`，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
+下载并解压 [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-win-x64.zip)，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
 
 ```powershell
 .\asheet.exe validate .\sales.asheet

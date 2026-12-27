@@ -1,8 +1,10 @@
-﻿param([string]$Folder = '.')
+﻿param([string]$Folder = '.', [switch]$English)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $Folder).Path
 $exe = Join-Path $root 'asheet.exe'
-$source = Join-Path $root 'sales.asheet'
+$sample = if ($English) { 'sales-en.asheet' } else { 'sales.asheet' }
+$product = if ($English) { 'Product B' } else { '产品 B' }
+$source = Join-Path $root $sample
 $original = (Get-FileHash $source).Hash
 $oldConsole = [Console]::OutputEncoding
 $oldPipe = $OutputEncoding
@@ -15,7 +17,7 @@ try {
     $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
     $info = & $exe describe $source | ConvertFrom-Json
     if (!$info.revision -or $info.summaries.total_revenue -cne '20000.00') {throw 'describe'}
-    $find = Invoke-ASheetRequest @{op='find'; revision=$info.revision; filter=@{product='产品 B'}; fields=@('quantity','price'); unique=$true}
+    $find = Invoke-ASheetRequest @{op='find'; revision=$info.revision; filter=@{product=$product}; fields=@('quantity','price'); unique=$true}
     $row = $find.rows[0]
     if ($find.total -ne 1 -or $row.id -cne '002' -or $row.quantity -cne '200' -or $row.price -cne '30.00') {throw 'find'}
     $page = Invoke-ASheetRequest @{op='find'; limit=1}

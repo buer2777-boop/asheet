@@ -38,7 +38,7 @@ Both runs used the same model, task order, and budgets. The field discovery buil
 
 ## Example spreadsheet
 
-The complete [sales.asheet](examples/sales.asheet) file below uses `@schema` to declare fields and a primary key, `@data` for CSV rows, `@formula` for revenue per row, and `@summary` for total revenue. The product names match the sample file.
+In [sales-en.asheet](examples/sales-en.asheet), each row records a product, the number of units sold, and the unit price. The `@formula` section calculates revenue for each product. The `@summary` section adds the three amounts.
 
 ```text
 @version 0.2
@@ -51,33 +51,33 @@ product:string
 quantity:integer
 price:decimal(18,2)
 @data
-001,产品 A,100,20.00
-002,产品 B,200,30.00
-003,产品 C,300,40.00
+001,Product A,100,20.00
+002,Product B,200,30.00
+003,Product C,300,40.00
 @formula
 revenue = quantity * price
 @summary
 total_revenue = SUM(revenue)
 ```
 
-The engine calculates revenue from quantity and price. The primary key is a string, so `002` keeps its leading zeros.
+For Product B, 200 units at CNY 30 each yield CNY 6,000. The ID stays `002` because the schema declares it as a string.
 
 | ID | Product | Units sold | Unit price (CNY) | Revenue (CNY) |
 | --- | --- | ---: | ---: | ---: |
-| 001 | 产品 A | 100 | 20.00 | 2,000.00 |
-| 002 | 产品 B | 200 | 30.00 | 6,000.00 |
-| 003 | 产品 C | 300 | 40.00 | 12,000.00 |
+| 001 | Product A | 100 | 20.00 | 2,000.00 |
+| 002 | Product B | 200 | 30.00 | 6,000.00 |
+| 003 | Product C | 300 | 40.00 | 12,000.00 |
 | | **Total** | | | **20,000.00** |
 
 ## Quick start
 
 ### Windows x64 portable package
 
-Extract `asheet-win-x64.zip` and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
+Download and extract [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-win-x64.zip) and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
 
 ```powershell
-.\asheet.exe validate .\sales.asheet
-.\asheet.exe calculate .\sales.asheet
+.\asheet.exe validate .\sales-en.asheet
+.\asheet.exe calculate .\sales-en.asheet
 ```
 
 ### Build from source
@@ -86,8 +86,8 @@ Run these commands from the repository root. The Windows x64 build requires stab
 
 ```powershell
 cargo build --release --locked
-.\target\release\asheet.exe validate .\examples\sales.asheet
-.\target\release\asheet.exe calculate .\examples\sales.asheet
+.\target\release\asheet.exe validate .\examples\sales-en.asheet
+.\target\release\asheet.exe calculate .\examples\sales-en.asheet
 ```
 
 In either case, the calculation output should include `"summary":{"total_revenue":"20000.00"}`. ASheet encodes exact numbers as JSON strings to preserve precision.
@@ -97,10 +97,10 @@ In either case, the calculation output should include `"summary":{"total_revenue
 Run this script in the Windows portable package directory to check that an agent can inspect the effect of an edit before committing it.
 
 ```powershell
-.\m2-smoke.ps1
+.\m2-smoke.ps1 -English
 ```
 
-The script previews a change to product B from 200 units to 180. At CNY 30 per unit, revenue for that row falls from 6,000.00 to 5,400.00 and total revenue falls from 20,000.00 to 19,400.00. The script then reads the original row again and checks the file hash. Look for `"sourceUnchanged": true` in the output.
+The script previews a change to Product B from 200 units to 180. At CNY 30 per unit, revenue for that row falls from 6,000.00 to 5,400.00 and total revenue falls from 20,000.00 to 19,400.00. The script then reads the original row again and checks the file hash. Look for `"sourceUnchanged": true` in the output.
 
 [File format](specs/asheet-0.2.md) · [Agent request protocol](specs/m2.md) · [Commit and undo](specs/m3.md) · [Python integration](python/README.md)
 
