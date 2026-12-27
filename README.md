@@ -18,7 +18,7 @@ ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` �
 
 输入包含缓存，耗时包含模型等待。每组每题只测一次，结果衡量完整工作流程，不能据此推断引擎性能或稳定胜率。
 
-[正式报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [逐题成绩](benchmarks/v1/next/balanced/reports/18/trials.csv) · [测试题目](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
+[第 12 项 Token 分析](benchmarks/v1/next/balanced/reports/18/X2.md) · [正式报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [逐题成绩](benchmarks/v1/next/balanced/reports/18/trials.csv) · [测试题目](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
 
 ## ASheet 文件示例
 

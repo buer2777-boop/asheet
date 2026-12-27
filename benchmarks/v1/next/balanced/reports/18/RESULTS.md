@@ -4,7 +4,7 @@
 
 **ASheet 是唯一在六题上都首次通过的组。SQLite 在三组共同通过的五题中耗时最短、总 Token 最少。** 两个对照组各有一次筛选纠错和一次发布后漏查。所有写入的目标、数量和收入均正确。
 
-[逐题数据](trials.csv) · [判定依据](review.json) · [完整汇总](summary.json) · [题单](../../../plan-18.csv) · [执行协议](../../README.md) · [严格验收规则](../../../../TRIALS-54-B2.md)
+[第 12 项 Token 分析](X2.md) · [逐题数据](trials.csv) · [判定依据](review.json) · [完整汇总](summary.json) · [题单](../../../plan-18.csv) · [执行协议](../../README.md) · [严格验收规则](../../../../TRIALS-54-B2.md)
 
 ## 全量成绩与成本
 
