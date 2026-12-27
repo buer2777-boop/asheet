@@ -8,6 +8,14 @@ Any agent that can run local commands can use the CLI and JSON interface. ASheet
 
 For example, use `profile` to inspect product names in a sales table, then `find` to retrieve only the quantity and price for one product. When `complete` is `false`, the sample omits some distinct values.
 
+## Current limitations and feedback
+
+Your model may never have seen the `.asheet` format or the ASheet engine during training. Community examples still cover a limited range of tasks, and the full manual is in progress. An agent may guess a command, misread a formula or treat a partial result as complete.
+
+For unfamiliar tasks, ask the agent to check `asheet version --json` and the [request protocol](specs/m2.md) before choosing an operation. Preview changes and verify key results before saving.
+
+If you encounter unexpected behavior or a gap in the documentation, please [open a GitHub issue](https://github.com/buer2777-boop/asheet/issues/new). Include the ASheet version, the task, the smallest steps that reproduce the problem, and what you expected versus what happened. Use fictional data and remove credentials or private details. Agents should draft the report for user approval before posting it.
+
 ## Ask your agent to install ASheet
 
 Send this prompt to any agent that can run local commands.
