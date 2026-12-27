@@ -154,4 +154,4 @@ cargo build --release --locked
 
 ## 许可
 
-仓库目前未声明 ASheet 主项目的开源许可证。便携包中的第三方依赖许可仅适用于相应依赖。
+ASheet 主项目采用 [Apache License 2.0](LICENSE) 许可。便携包中的第三方依赖许可仍适用于相应依赖。
