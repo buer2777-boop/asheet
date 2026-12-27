@@ -154,4 +154,4 @@ The script previews a change to Product B from 200 units to 180. At CNY 30 per u
 
 ## License
 
-This repository does not currently specify an open-source license for ASheet itself. The licenses in the portable package apply only to the corresponding third-party dependencies.
+ASheet itself is licensed under the [Apache License 2.0](LICENSE). The licenses in the portable package apply only to the corresponding third-party dependencies.
