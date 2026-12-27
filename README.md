@@ -1,4 +1,4 @@
-# ASheet v0.6.0
+# ASheet v0.6.1
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -12,15 +12,15 @@ For example, use `profile` to inspect product names in a sales table, then `find
 
 Send this prompt to any agent that can run local commands.
 
-> Install ASheet v0.6.0 for this project from https://github.com/buer2777-boop/asheet/releases/tag/v0.6.0 and use the matching release assets. On Windows x64, download the portable ZIP and verify its SHA-256. On other platforms, build from the tag with Cargo. Make `asheet` available to this project. If you support project skills, install the supplied `SKILL.md` under `asheet/` in your project skills directory, preserving local edits. Run `asheet version --json`, check for version 0.6.0 and `convert-v1`, and report the installation path and verification result.
+> Install ASheet v0.6.1 for this project from https://github.com/buer2777-boop/asheet/releases/tag/v0.6.1 using the Windows x64 ZIP and its SHA-256 checksum, or build from the tag with Cargo on other platforms. Make `asheet` available to this project. Run `asheet version --json` and verify version 0.6.1 with both `convert-v1` and `agent-install-v2` in `cli`. If you support project skills, run `asheet agent install` from the project root, passing `--skills-dir` for a custom project-relative skills directory if needed. Preserve local edits and report the installation path and verification result.
 
 The portable ZIP includes the [skill file](scripts/skills/asheet/SKILL.md). Agents without skills support can use the CLI directly. Source installation requires Rust and a native build toolchain.
 
 ```sh
-cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.0 --locked --bin asheet
+cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.1 --locked --bin asheet
 ```
 
-For builds from `main` that report `agent-install-v2` in `asheet version --json`, run `asheet agent install` in the project root. It writes `.agents/skills/asheet/SKILL.md`. Pass `--skills-dir path/to/skills` to choose another project-relative skills directory. This replaces client-name arguments. With the published v0.6.0 binary, copy the skill file as described above.
+**Upgrading from v0.6.0?** Drop the client name from the install command. All agents can use `asheet agent install` to write `.agents/skills/asheet/SKILL.md`. For a custom location, run `asheet agent install --skills-dir path/to/skills`. Repeating the command preserves existing files and reports `SKILL_CONFLICT` if the contents differ.
 
 ## Convert a table
 
@@ -46,7 +46,7 @@ Read the JSON receipt on stdout, including `losses`. A nonzero exit returns a JS
 
 ## ASheet v0.5.0 benchmark results
 
-These results cover v0.5.0. The formal benchmark has yet to run on v0.6.0. [Benchmark archive](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
+These results cover v0.5.0. The formal benchmark has yet to run on v0.6.1. [Benchmark archive](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
 
 On December 27, 2026, `gpt-6.1-terra` (medium reasoning) ran the same six office tasks with each of three toolsets. **All 18 trials passed without a correction. ASheet used the fewest model requests and tokens and had the shortest total elapsed time.**
 
@@ -113,7 +113,7 @@ For Product B, 200 units at CNY 30 each yield CNY 6,000. The ID stays `002` beca
 
 ### Windows x64 portable package
 
-Download and extract [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip.sha256)) and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
+Download and extract [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.1/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.1/asheet-win-x64.zip.sha256)) and open PowerShell in the directory containing `asheet.exe`. The executable runs without a separate installation of Rust, Python, Node.js, or SQLite.
 
 ```powershell
 .\asheet.exe validate .\sales-en.asheet

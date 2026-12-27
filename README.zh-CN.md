@@ -1,4 +1,4 @@
-# ASheet v0.6.0
+# ASheet v0.6.1
 
 [English](README.md) · **简体中文**
 
@@ -12,15 +12,15 @@
 
 把下面这段话发给能运行本地命令的 Agent。
 
-> 请为当前项目安装 ASheet v0.6.0。打开 https://github.com/buer2777-boop/asheet/releases/tag/v0.6.0 获取发布文件。Windows x64 下载便携包并核对 SHA-256，其他平台用 Cargo 从该标签构建。确保当前项目可以调用 `asheet`。如果支持项目技能，请将随附的 `SKILL.md` 安装到你使用的项目技能目录下的 `asheet/`，保留已有自定义内容。运行 `asheet version --json`，确认版本是 0.6.0 且包含 `convert-v1`，然后报告安装位置和验证结果。
+> 请为当前项目安装 ASheet v0.6.1。打开 https://github.com/buer2777-boop/asheet/releases/tag/v0.6.1 获取发布文件。Windows x64 下载便携包并核对 SHA-256，其他平台用 Cargo 从该标签构建。确保当前项目可以调用 `asheet`。运行 `asheet version --json`，确认版本为 0.6.1，且 `cli` 包含 `convert-v1` 和 `agent-install-v2`。如果支持项目技能，请在项目根目录运行 `asheet agent install`，按需用 `--skills-dir` 指定项目内的技能目录。保留已有自定义内容，报告安装位置和验证结果。
 
 [技能说明](scripts/skills/asheet/SKILL.md)随便携包提供。无技能目录的 Agent 可直接使用 CLI。源码安装需要 Rust 和本机编译工具链。
 
 ```sh
-cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.0 --locked --bin asheet
+cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.1 --locked --bin asheet
 ```
 
-从当前 `main` 构建时，若 `asheet version --json` 的 `cli` 包含 `agent-install-v2`，可在项目根目录运行 `asheet agent install`，默认写入 `.agents/skills/asheet/SKILL.md`。使用 `--skills-dir path/to/skills` 可指定项目内的技能目录。该命令替代按客户端名称安装的旧语法。已发布的 v0.6.0 可按上面的提示直接复制技能文件。
+**从 v0.6.0 升级**时，请移除安装命令中的客户端名称。所有 Agent 都可使用 `asheet agent install`，默认写入 `.agents/skills/asheet/SKILL.md`。如需自定义位置，运行 `asheet agent install --skills-dir path/to/skills`。重复安装会保留现有文件，内容不同时返回 `SKILL_CONFLICT`。
 
 ## 转换表格
 
@@ -46,7 +46,7 @@ Agent 可以向 `asheet convert --json` 的标准输入写入一个对象，然�
 
 ## ASheet v0.5.0 正式基准测试
 
-以下成绩来自 v0.5.0。v0.6.0 尚未进行正式基准测试。 [基准测试归档](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
+以下成绩来自 v0.5.0。v0.6.1 尚未进行正式基准测试。 [基准测试归档](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
 
 2026-12-27，`gpt-6.1-terra`（medium）分别用三组工具完成相同的 6 道办公题。**本轮 18 项均首次通过。ASheet 的模型请求次数、总 Token 和累计耗时均为三组最低。**
 
@@ -113,7 +113,7 @@ total_revenue = SUM(revenue)
 
 ### 使用 Windows x64 便携包
 
-下载并解压 [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.0/asheet-win-x64.zip.sha256))，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
+下载并解压 [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.1/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.1/asheet-win-x64.zip.sha256))，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
 
 ```powershell
 .\asheet.exe validate .\sales.asheet
