@@ -21,6 +21,21 @@ with asheet.open("demo") as b:
     b.cancel(p)
 ```
 
+### 先了解字段取值
+
+需要带有 [P0 只读接口](../specs/p0-field-discovery.md) 的引擎。若本机保留了历史评测二进制，请在单独目录构建，并将 `ASHEET_CLI` 指向新文件。可在 `b.info()["operations"]` 中检查引擎支持的操作。
+
+```python
+with asheet.open("demo") as b:
+    print(b.distinct("product"))
+    p = b.profile(fields=["product", "price"], limit=2)
+    for name, column in p["fields"].items():
+        print(name, column["values"], "完整" if column["complete"] else "部分取值")
+```
+
+- `distinct` 返回全部不同值，超限抛出 `asheet.LimitExceeded`。`profile` 一次查询 1 至 32 个列名，返回修订号、记录数和每列的取值与完整性。两者按值首次出现的顺序返回，每列默认 32 个值，允许 1 至 256。响应超过字节预算时可减少字段数或降低概况上限。
+- 两个方法读取当前绑定的正式版本。未提交草稿不影响结果。不要用不完整的取值排除候选项。需要处理高基数列的全部值时，用 `b.scan(fields=[...])` 在本地逐行处理，只打印所需结论。
+
 - `open` 只接受工作簿名。未设置 `ASHEET_CLI` 时从 PATH 查找 asheet。每个 Book 独占本地进程，按顺序使用，单次管道收发超时 30 秒。退出 with 时释放进程，未提交的修改丢弃。请仅在已获授权的本地环境中调用 `b.commit(p)`。
 - `info()["summaries"]` 给出当前固定版本的值，`summary_formulas` 通过原生 explain 取得。输入字段按声明解码，公式列按 M3 的布尔或数值类型返回 bool 或 Decimal。日期使用 ISO 字符串。explain 和 history 保留原生字典。只有名为 total 的汇总可用 `p.total` 和 `p.delta`。
 - 读取和历史每页最多 100 项。get_many 每次按不同主键逐个 read。最近 1,000 行已读字段可用于补全 expect。独立试算用完请调用 `b.cancel(p)`，下一次试算也会清理已释放对象的凭证。相同变更可能共享原生凭证，显式撤销凭证会使所有对应预览失效。

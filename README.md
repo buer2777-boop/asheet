@@ -4,21 +4,35 @@
 
 ASheet 把数据、字段和公式保存在一个可直接编辑的 `.asheet` 文件里。Agent 可以按主键和字段取数，在本地计算汇总，修改前只查看受影响的结果。这里的「节能」指减少传给模型和由模型生成的 Token。
 
-## 正式基准测试
+## P0 正式基准测试
 
-2026-12-27，统一说明版。gpt-6.1-terra（medium）分别用三组工具完成相同的 6 道办公题，18 次试验均有效。
+2026-12-27，`gpt-6.1-terra`（medium）分别用三组工具完成相同的 6 道办公题。**本轮 18 项均首次通过。ASheet 的模型请求次数、总 Token 和累计耗时均为三组最低。**
 
-|方案|首次通过|最终严格通过|模型请求|输入 Token|输出 Token|总耗时（秒）|
-|---|---:|---:|---:|---:|---:|---:|
-|ASheet|6/6|6/6|16|188,043|2,410|255.90|
-|CSV + Python|4/6|5/6|25|187,800|3,794|328.24|
-|SQLite + SQL|4/6|5/6|19|161,718|2,797|211.97|
+|方案|首次通过|严格通过|模型请求|输入 Token|输出 Token|总 Token|耗时（秒）|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|ASheet|6/6|6/6|17|130,501|2,496|132,997|211.66|
+|CSV + Python|6/6|6/6|22|167,730|3,989|171,719|305.57|
+|SQLite + SQL|6/6|6/6|22|163,606|2,960|166,566|307.85|
 
-本轮 ASheet 首次通过全部六题，模型请求最少。CSV 和 SQLite 各有一次筛选纠错、一次发布后漏查。三组共同通过的五题中，SQLite 总耗时最短、总 Token 最少。ASheet 在第 12 项打印整表，单题用了 70,867 Token。
+本轮 ASheet 比 CSV 少用 22.5% 的总 Token，比 SQLite 少用 20.2%。输入包含缓存，耗时包含模型等待和工具执行。
 
-输入包含缓存，耗时包含模型等待。每组每题只测一次，结果衡量完整工作流程，不能据此推断引擎性能或稳定胜率。
+### 与上一轮对比
 
-[第 12 项 Token 分析](benchmarks/v1/next/balanced/reports/18/X2.md) · [正式报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [逐题成绩](benchmarks/v1/next/balanced/reports/18/trials.csv) · [测试题目](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
+箭头左侧是上一轮统一说明版，右侧是本轮 P0。每组按全部六题统计，包含失败试次的消耗。
+
+|方案|首次通过数|严格通过数|模型请求|总 Token|耗时（秒）|
+|---|---:|---:|---:|---:|---:|
+|ASheet|6 → 6|6 → 6|16 → 17|190,453 → 132,997|255.90 → 211.66|
+|CSV + Python|4 → 6|5 → 6|25 → 22|191,594 → 171,719|328.24 → 305.57|
+|SQLite + SQL|4 → 6|5 → 6|19 → 22|164,515 → 166,566|211.97 → 307.85|
+
+ASheet 多发了 1 次模型请求，总 Token 减少 **30.2%**，耗时减少 **17.3%**。第 12 项中，模型用两次 `profile()` 查询地区、批次和渠道的实际取值，避免打印整表。该题从 70,867 降至 23,713 Token，占 ASheet 净节省量的 82.1%。
+
+两轮使用相同模型、题序和预算。P0 新增 `distinct()` 和 `profile()`，同时更新了三组工具说明。每组每题只运行一次，无法单独归因于某个接口，也无法据此推断引擎性能或稳定胜率。
+
+[本轮正式报告](benchmarks/v1/next/balanced/reports/p0-18/RESULTS.md) · [逐题对比 CSV](benchmarks/v1/next/balanced/reports/p0-18/comparison.csv) · [上轮报告](benchmarks/v1/next/balanced/reports/18/RESULTS.md) · [上轮第 12 项分析](benchmarks/v1/next/balanced/reports/18/X2.md) · [题单](benchmarks/v1/next/plan-18.csv) · [评测协议](benchmarks/v1/next/balanced/README.md)
+
+[字段探查技术方案](specs/p0-field-discovery.md) · [离线验证](specs/p0-field-discovery-validation.md) · [Python 接口示例](python/README.md)
 
 ## ASheet 文件示例
 

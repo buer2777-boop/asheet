@@ -46,6 +46,51 @@ class Managed(unittest.TestCase):
             stdout=subprocess.PIPE,
         )
 
+    def test_discovery(self):
+        b = self.b
+        names = ["code", "units", "rate", "flag", "label", "day", "amount"]
+        rows = list(b.scan())
+        p = b.profile(fields=names, limit=2)
+        self.assertEqual((p["revision"], p["records"]), (1, 3))
+        for name in names:
+            unique = list(dict.fromkeys(r[name] for r in rows))
+            self.assertEqual(b.distinct(name), unique)
+            self.assertEqual(
+                p["fields"][name], dict(values=unique[:2], complete=len(unique) <= 2)
+            )
+        self.assertEqual(b.distinct("day"), [None])
+        self.assertEqual(b.distinct("amount"), [Decimal("2.50")])
+        with self.assertRaises(asheet.LimitExceeded):
+            b.distinct("code", limit=2)
+        with self.assertRaises(asheet.LimitExceeded):
+            b.profile(names, limit=0)
+        for bad in [[], ["units", "units"], "units", ["total"], ["missing"]]:
+            with self.assertRaises(asheet.InvalidValue):
+                b.profile(bad)
+        b.set("00000", units=4)
+        self.assertEqual(b.distinct("units"), [2])
+        with asheet.open("sample") as other:
+            b.commit(b.preview())
+            self.assertEqual(b.distinct("units"), [4, 2])
+            self.assertEqual(other.distinct("units"), [2])
+            other.refresh()
+            self.assertEqual(other.distinct("units"), [4, 2])
+
+    def test_profile_rejects_unreliable_completeness(self):
+        b = self.b
+        for column in [
+            {"values": ["00000"]},
+            {"values": ["00000"], "complete": 1},
+            {"values": ["00000"], "complete": False},
+            {"values": ["00000", "00000"], "complete": True},
+        ]:
+            reply = {"records": 3, "fields": {"code": column}}
+            with (
+                patch.object(type(b), "_call", return_value=reply),
+                self.assertRaises(asheet.ProtocolError),
+            ):
+                b.profile(["code"], limit=2)
+
     def test_reads(self):
         b = self.b
         self.assertEqual(b.info()["summary_formulas"], {"total": "SUM(amount)"})

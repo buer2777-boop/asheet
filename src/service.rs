@@ -259,6 +259,8 @@ impl Session {
         let op = text(q, "op")?;
         let mut allowed = vec!["op", "sheet", "book", "revision", "maxBytes"];
         match op {
+            "distinct" => allowed.extend(["field", "limit"]),
+            "profile" => allowed.extend(["fields", "limit"]),
             "find" | "read" => {
                 allowed.extend(["fields", "filter", "key", "limit", "cursor", "unique"])
             }
@@ -288,6 +290,7 @@ impl Session {
         let mut out = json!({"sheet":self.book.name,"revision":self.revision});
         match op {
             "describe" => self.describe(&mut out)?,
+            "profile" | "distinct" => self.discover(q, &mut out, bytes)?,
             "find" | "read" => self.find(q, &mut out, bytes)?,
             "preview" => self.preview(q, &mut out, bytes, &self.trial(q)?)?,
             "explain" => {

@@ -1,6 +1,24 @@
 # 日常办公基准 · 统一说明版
 
-[正式报告](reports/18/RESULTS.md) · [逐题复核](reports/18/review.json) · [汇总数据](reports/18/summary.json)
+[P0 正式报告与两轮对比](reports/p0-18/RESULTS.md) · [逐题变化](reports/p0-18/comparison.csv) · [上轮正式报告](reports/18/RESULTS.md)
+
+P0 正式 18 项已完成。独立的[正式入口](p0_live/run.py)使用原批次模型、题序、预算及会话设置。运行前回放 P0 离线记录，正式目录拒绝覆盖。[对比程序](p0_live/compare.py)只读取两轮证据和复核标签，不调用模型。
+
+## P0 字段探查版（离线）
+
+[三组说明](p0.py)沿用原协议和题面，首轮工作区和 help.txt 同时追加通用的大表输出建议及本组接口提示。[固定脚本](offline_p0.py)使用独立构建，只有 P0 工作进程向 G6 开放 distinct 和 profile。X2 在受控进程里实际读取三列概况，另查一次单列枚举交叉验证，随后筛选并与独立裁判核对。其他题沿用原固定脚本。
+
+使用原 Windows B2 环境和已校验的 B2-6-input。保留原 target/release/asheet.exe 用于校验历史数据来源。在仓库根目录执行以下命令。
+
+```powershell
+cargo build --offline --locked --release --target-dir target/p0-build
+python -B benchmarks/v1/next/balanced/offline_p0.py 18
+python -B benchmarks/v1/next/balanced/offline_p0.py 54
+```
+
+输出在独立的 target/offline-p0-18-* 和 target/offline-p0-54-* 目录中。每次记录引擎、源码、材料与数据清单摘要，全部通过后才写入 passed.json。没有正式执行选项。原版 runner.py 不加载新说明，历史配置绑定旧 Python 源码，重放历史证据需使用原始冻结环境和对应字节版本。详见[技术方案](../../../../specs/p0-field-discovery.md)。
+
+## 原统一说明版
 
 [18 项](../plan-18.csv) 与 [54 项](../plan-54.csv) 独立编号、独立运行。继续使用口语化任务，用户不指定代码、工具或算法。两版沿用各自既定题序。历史 18 项、ASheet 六题复测及 B2 原始成绩保持原判。
 

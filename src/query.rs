@@ -95,7 +95,7 @@ impl Session {
         }
         let mut ops = vec!["describe", "explain"];
         if a.details {
-            ops.extend(["find", "read"]);
+            ops.extend(["find", "read", "distinct", "profile"]);
             out["primaryKey"] = json!(b.field(b.key));
             out["records"] = json!(b.rows);
             let mut fields:Vec<_>=b.cols.iter().map(|c|json!({"name":c.name,"type":c.ty,"writable":c.name!=b.field(b.key)&&a.preview&&a.summaries})).collect();
@@ -119,6 +119,64 @@ impl Session {
         out["operations"] = json!(ops);
         out["calculation"] = json!("decimal-v1");
         out["format"] = json!("0.2");
+        Ok(())
+    }
+    pub(crate) fn discover(&self, q: &Value, out: &mut Value, mut bytes: usize) -> Result<()> {
+        if !self.access.details {
+            return Err(err("FORBIDDEN"));
+        }
+        let cap = bounded(q, "limit", 32, 256)?;
+        let exact = q["op"] == "distinct";
+        let fields = if exact {
+            std::slice::from_ref(&q["field"])
+        } else {
+            q["fields"].as_array().ok_or_else(invalid)?.as_slice()
+        };
+        if fields.is_empty() {
+            return Err(invalid());
+        }
+        if fields.len() > 32 {
+            return Err(limit());
+        }
+        let mut cols = Vec::new();
+        for field in fields {
+            let col = self.col(field.as_str().ok_or_else(invalid)?)?;
+            if cols.contains(&col) {
+                return Err(invalid());
+            }
+            cols.push(col);
+        }
+        out["records"] = json!(self.book.rows);
+        let trial = Trial::default();
+        for col in cols {
+            let mut seen = std::collections::HashSet::new();
+            let mut values = Vec::new();
+            let mut complete = true;
+            for row in 0..self.book.rows {
+                let value = self.value(row, col, &trial);
+                if seen.contains(&value) {
+                    continue;
+                }
+                // Only an additional distinct value proves incompleteness.
+                if values.len() == cap {
+                    if exact {
+                        return Err(limit());
+                    }
+                    complete = false;
+                    break;
+                }
+                bytes = bytes
+                    .checked_sub(value.to_string().len())
+                    .ok_or_else(limit)?;
+                seen.insert(value.clone());
+                values.push(value);
+            }
+            if exact {
+                out["values"] = Value::Array(values);
+            } else {
+                out["fields"][self.book.field(col)] = json!({"values":values,"complete":complete});
+            }
+        }
         Ok(())
     }
     pub(crate) fn find(&self, q: &Value, out: &mut Value, bytes: usize) -> Result<()> {

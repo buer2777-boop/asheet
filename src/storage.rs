@@ -263,7 +263,9 @@ impl Store {
                 json!({"cancelled":true,"revision":current})
             }
             "revert" | "preview" => ctx.preview(q, &mut self.cached)?,
-            "describe" | "read" | "find" | "explain" => ctx.read(q, &mut self.cached)?,
+            "describe" | "read" | "find" | "explain" | "distinct" | "profile" => {
+                ctx.read(q, &mut self.cached)?
+            }
             _ => return Err(err("UNSUPPORTED_OPERATION")),
         };
         result["book"] = json!(book);

@@ -236,6 +236,53 @@ class Book:
     def scan(self, fields=None):
         return self.find(fields=fields)
 
+    def distinct(self, field, *, limit=32):
+        """All values in first-seen order. Raise LimitExceeded if incomplete."""
+        return self._discover("distinct", [field], limit)
+
+    def profile(self, fields, *, limit=32):
+        """Bounded per-column values and completeness at this book's revision."""
+        return self._discover("profile", fields, limit)
+
+    def _discover(self, op, fields, limit):
+        self._guard()
+        if (
+            type(limit) is not int
+            or not isinstance(fields, (list, tuple))
+            or not fields
+        ):
+            raise InvalidValue("Expected a field list and an integer limit")
+        if len(fields) > 32 or not 1 <= limit <= 256:
+            raise LimitExceeded()
+        names = self._projection(fields)
+        if len(names) != len(fields):
+            raise InvalidValue("Duplicate fields")
+        exact = op == "distinct"
+        params = dict(field=names[0]) if exact else dict(fields=names)
+        data = self._call(op, revision=self._rev, limit=limit, **params)
+        records = data.get("records")
+        check(type(records) is int and records == self._meta["records"])
+        columns = {names[0]: data} if exact else data.get("fields")
+        check(isinstance(columns, dict) and set(columns) == set(names))
+        result = {}
+        for name, column in columns.items():
+            check(isinstance(column, dict))
+            raw = column.get("values")
+            complete = True if exact else column.get("complete")
+            check(
+                type(complete) is bool
+                and isinstance(raw, list)
+                and bool(raw) == bool(records)
+                and len(raw) <= min(records, limit)
+                and (complete or len(raw) == limit < records)
+            )
+            values = [decode(self._fields[name], v) for v in raw]
+            check(len(set(values)) == len(values))
+            if exact:
+                return values
+            result[name] = dict(values=values, complete=complete)
+        return dict(revision=self._rev, records=records, fields=result)
+
     def history(self, *, revision=None):
         self._guard()
         top = self._rev if revision is None else _revision(revision)

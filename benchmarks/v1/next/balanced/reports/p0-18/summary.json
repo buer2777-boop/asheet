@@ -1,0 +1,1349 @@
+{
+  "all_trials": {
+    "G1": {
+      "n": 6,
+      "valid": 6,
+      "first": 6,
+      "passed": 6,
+      "first_rate": 1.0,
+      "final_rate": 1.0,
+      "first_all": 1.0,
+      "final_all": 1.0,
+      "single_request": 0,
+      "requests_per_valid": 3.6666666666666665,
+      "requests_per_pass": 3.6666666666666665,
+      "labels": {
+        "first": 6
+      },
+      "requests": 22,
+      "tools": 16,
+      "scripts": 12,
+      "input": 167730,
+      "cached": 96768,
+      "output": 3989,
+      "reasoning": 405,
+      "total": 171719,
+      "code": 2508,
+      "seconds": 305.573085
+    },
+    "G4": {
+      "n": 6,
+      "valid": 6,
+      "first": 6,
+      "passed": 6,
+      "first_rate": 1.0,
+      "final_rate": 1.0,
+      "first_all": 1.0,
+      "final_all": 1.0,
+      "single_request": 0,
+      "requests_per_valid": 3.6666666666666665,
+      "requests_per_pass": 3.6666666666666665,
+      "labels": {
+        "first": 6
+      },
+      "requests": 22,
+      "tools": 16,
+      "scripts": 12,
+      "input": 163606,
+      "cached": 87552,
+      "output": 2960,
+      "reasoning": 371,
+      "total": 166566,
+      "code": 1658,
+      "seconds": 307.851199
+    },
+    "G6": {
+      "n": 6,
+      "valid": 6,
+      "first": 6,
+      "passed": 6,
+      "first_rate": 1.0,
+      "final_rate": 1.0,
+      "first_all": 1.0,
+      "final_all": 1.0,
+      "single_request": 0,
+      "requests_per_valid": 2.8333333333333335,
+      "requests_per_pass": 2.8333333333333335,
+      "labels": {
+        "first": 6
+      },
+      "requests": 17,
+      "tools": 11,
+      "scripts": 10,
+      "input": 130501,
+      "cached": 78336,
+      "output": 2496,
+      "reasoning": 272,
+      "total": 132997,
+      "code": 1328,
+      "seconds": 211.656811
+    }
+  },
+  "common_pass": {
+    "G1-G6": {
+      "blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "groups": {
+        "G1": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 167730,
+          "cached": 96768,
+          "output": 3989,
+          "reasoning": 405,
+          "total": 171719,
+          "code": 2508,
+          "seconds": 305.573085
+        },
+        "G6": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 2.8333333333333335,
+          "requests_per_pass": 2.8333333333333335,
+          "labels": {
+            "first": 6
+          },
+          "requests": 17,
+          "tools": 11,
+          "scripts": 10,
+          "input": 130501,
+          "cached": 78336,
+          "output": 2496,
+          "reasoning": 272,
+          "total": 132997,
+          "code": 1328,
+          "seconds": 211.656811
+        }
+      },
+      "vs_G1": {
+        "input": {
+          "n": 6,
+          "median": 0.09138022305368781,
+          "aggregate": 0.2219579085434925
+        },
+        "output": {
+          "n": 6,
+          "median": 0.3715421597633136,
+          "aggregate": 0.3742792679869642
+        },
+        "code": {
+          "n": 6,
+          "median": 0.5002677534127214,
+          "aggregate": 0.47049441786283897
+        },
+        "total": {
+          "n": 6,
+          "median": 0.09856187196384797,
+          "aggregate": 0.225496305009929
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3323815648285293,
+          "aggregate": 1.4437195928459867
+        }
+      }
+    },
+    "G4-G6": {
+      "blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "groups": {
+        "G4": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 163606,
+          "cached": 87552,
+          "output": 2960,
+          "reasoning": 371,
+          "total": 166566,
+          "code": 1658,
+          "seconds": 307.851199
+        },
+        "G6": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 2.8333333333333335,
+          "requests_per_pass": 2.8333333333333335,
+          "labels": {
+            "first": 6
+          },
+          "requests": 17,
+          "tools": 11,
+          "scripts": 10,
+          "input": 130501,
+          "cached": 78336,
+          "output": 2496,
+          "reasoning": 272,
+          "total": 132997,
+          "code": 1328,
+          "seconds": 211.656811
+        }
+      },
+      "vs_G4": {
+        "input": {
+          "n": 6,
+          "median": 0.08624919031342237,
+          "aggregate": 0.20234587973546203
+        },
+        "output": {
+          "n": 6,
+          "median": 0.15639620556271872,
+          "aggregate": 0.1567567567567567
+        },
+        "code": {
+          "n": 6,
+          "median": 0.13348108161648176,
+          "aggregate": 0.19903498190591074
+        },
+        "total": {
+          "n": 6,
+          "median": 0.08686157985991999,
+          "aggregate": 0.20153572757945803
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3133573443398123,
+          "aggregate": 1.454482837313466
+        }
+      }
+    },
+    "G1-G4-G6": {
+      "blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "groups": {
+        "G1": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 167730,
+          "cached": 96768,
+          "output": 3989,
+          "reasoning": 405,
+          "total": 171719,
+          "code": 2508,
+          "seconds": 305.573085
+        },
+        "G4": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 163606,
+          "cached": 87552,
+          "output": 2960,
+          "reasoning": 371,
+          "total": 166566,
+          "code": 1658,
+          "seconds": 307.851199
+        },
+        "G6": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 2.8333333333333335,
+          "requests_per_pass": 2.8333333333333335,
+          "labels": {
+            "first": 6
+          },
+          "requests": 17,
+          "tools": 11,
+          "scripts": 10,
+          "input": 130501,
+          "cached": 78336,
+          "output": 2496,
+          "reasoning": 272,
+          "total": 132997,
+          "code": 1328,
+          "seconds": 211.656811
+        }
+      },
+      "vs_G1": {
+        "input": {
+          "n": 6,
+          "median": 0.09138022305368781,
+          "aggregate": 0.2219579085434925
+        },
+        "output": {
+          "n": 6,
+          "median": 0.3715421597633136,
+          "aggregate": 0.3742792679869642
+        },
+        "code": {
+          "n": 6,
+          "median": 0.5002677534127214,
+          "aggregate": 0.47049441786283897
+        },
+        "total": {
+          "n": 6,
+          "median": 0.09856187196384797,
+          "aggregate": 0.225496305009929
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3323815648285293,
+          "aggregate": 1.4437195928459867
+        }
+      },
+      "vs_G4": {
+        "input": {
+          "n": 6,
+          "median": 0.08624919031342237,
+          "aggregate": 0.20234587973546203
+        },
+        "output": {
+          "n": 6,
+          "median": 0.15639620556271872,
+          "aggregate": 0.1567567567567567
+        },
+        "code": {
+          "n": 6,
+          "median": 0.13348108161648176,
+          "aggregate": 0.19903498190591074
+        },
+        "total": {
+          "n": 6,
+          "median": 0.08686157985991999,
+          "aggregate": 0.20153572757945803
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3133573443398123,
+          "aggregate": 1.454482837313466
+        }
+      }
+    }
+  },
+  "common_first": {
+    "G1-G6": {
+      "blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "groups": {
+        "G1": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 167730,
+          "cached": 96768,
+          "output": 3989,
+          "reasoning": 405,
+          "total": 171719,
+          "code": 2508,
+          "seconds": 305.573085
+        },
+        "G6": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 2.8333333333333335,
+          "requests_per_pass": 2.8333333333333335,
+          "labels": {
+            "first": 6
+          },
+          "requests": 17,
+          "tools": 11,
+          "scripts": 10,
+          "input": 130501,
+          "cached": 78336,
+          "output": 2496,
+          "reasoning": 272,
+          "total": 132997,
+          "code": 1328,
+          "seconds": 211.656811
+        }
+      },
+      "vs_G1": {
+        "input": {
+          "n": 6,
+          "median": 0.09138022305368781,
+          "aggregate": 0.2219579085434925
+        },
+        "output": {
+          "n": 6,
+          "median": 0.3715421597633136,
+          "aggregate": 0.3742792679869642
+        },
+        "code": {
+          "n": 6,
+          "median": 0.5002677534127214,
+          "aggregate": 0.47049441786283897
+        },
+        "total": {
+          "n": 6,
+          "median": 0.09856187196384797,
+          "aggregate": 0.225496305009929
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3323815648285293,
+          "aggregate": 1.4437195928459867
+        }
+      }
+    },
+    "G4-G6": {
+      "blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "groups": {
+        "G4": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 163606,
+          "cached": 87552,
+          "output": 2960,
+          "reasoning": 371,
+          "total": 166566,
+          "code": 1658,
+          "seconds": 307.851199
+        },
+        "G6": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 2.8333333333333335,
+          "requests_per_pass": 2.8333333333333335,
+          "labels": {
+            "first": 6
+          },
+          "requests": 17,
+          "tools": 11,
+          "scripts": 10,
+          "input": 130501,
+          "cached": 78336,
+          "output": 2496,
+          "reasoning": 272,
+          "total": 132997,
+          "code": 1328,
+          "seconds": 211.656811
+        }
+      },
+      "vs_G4": {
+        "input": {
+          "n": 6,
+          "median": 0.08624919031342237,
+          "aggregate": 0.20234587973546203
+        },
+        "output": {
+          "n": 6,
+          "median": 0.15639620556271872,
+          "aggregate": 0.1567567567567567
+        },
+        "code": {
+          "n": 6,
+          "median": 0.13348108161648176,
+          "aggregate": 0.19903498190591074
+        },
+        "total": {
+          "n": 6,
+          "median": 0.08686157985991999,
+          "aggregate": 0.20153572757945803
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3133573443398123,
+          "aggregate": 1.454482837313466
+        }
+      }
+    },
+    "G1-G4-G6": {
+      "blocks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "groups": {
+        "G1": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 167730,
+          "cached": 96768,
+          "output": 3989,
+          "reasoning": 405,
+          "total": 171719,
+          "code": 2508,
+          "seconds": 305.573085
+        },
+        "G4": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 3.6666666666666665,
+          "requests_per_pass": 3.6666666666666665,
+          "labels": {
+            "first": 6
+          },
+          "requests": 22,
+          "tools": 16,
+          "scripts": 12,
+          "input": 163606,
+          "cached": 87552,
+          "output": 2960,
+          "reasoning": 371,
+          "total": 166566,
+          "code": 1658,
+          "seconds": 307.851199
+        },
+        "G6": {
+          "n": 6,
+          "valid": 6,
+          "first": 6,
+          "passed": 6,
+          "first_rate": 1.0,
+          "final_rate": 1.0,
+          "first_all": 1.0,
+          "final_all": 1.0,
+          "single_request": 0,
+          "requests_per_valid": 2.8333333333333335,
+          "requests_per_pass": 2.8333333333333335,
+          "labels": {
+            "first": 6
+          },
+          "requests": 17,
+          "tools": 11,
+          "scripts": 10,
+          "input": 130501,
+          "cached": 78336,
+          "output": 2496,
+          "reasoning": 272,
+          "total": 132997,
+          "code": 1328,
+          "seconds": 211.656811
+        }
+      },
+      "vs_G1": {
+        "input": {
+          "n": 6,
+          "median": 0.09138022305368781,
+          "aggregate": 0.2219579085434925
+        },
+        "output": {
+          "n": 6,
+          "median": 0.3715421597633136,
+          "aggregate": 0.3742792679869642
+        },
+        "code": {
+          "n": 6,
+          "median": 0.5002677534127214,
+          "aggregate": 0.47049441786283897
+        },
+        "total": {
+          "n": 6,
+          "median": 0.09856187196384797,
+          "aggregate": 0.225496305009929
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3323815648285293,
+          "aggregate": 1.4437195928459867
+        }
+      },
+      "vs_G4": {
+        "input": {
+          "n": 6,
+          "median": 0.08624919031342237,
+          "aggregate": 0.20234587973546203
+        },
+        "output": {
+          "n": 6,
+          "median": 0.15639620556271872,
+          "aggregate": 0.1567567567567567
+        },
+        "code": {
+          "n": 6,
+          "median": 0.13348108161648176,
+          "aggregate": 0.19903498190591074
+        },
+        "total": {
+          "n": 6,
+          "median": 0.08686157985991999,
+          "aggregate": 0.20153572757945803
+        },
+        "requests": {
+          "n": 6,
+          "median": 0.09999999999999998,
+          "aggregate": 0.2272727272727273
+        },
+        "seconds": {
+          "n": 6,
+          "median": 1.3133573443398123,
+          "aggregate": 1.454482837313466
+        }
+      }
+    }
+  },
+  "planned": 18,
+  "not_started": 0,
+  "batch": {
+    "n": 18,
+    "valid": 18,
+    "first": 18,
+    "passed": 18,
+    "first_rate": 1.0,
+    "final_rate": 1.0,
+    "first_all": 1.0,
+    "final_all": 1.0,
+    "single_request": 0,
+    "requests_per_valid": 3.388888888888889,
+    "requests_per_pass": 3.388888888888889,
+    "labels": {
+      "first": 18
+    },
+    "requests": 61,
+    "tools": 43,
+    "scripts": 34,
+    "input": 461837,
+    "cached": 262656,
+    "output": 9445,
+    "reasoning": 1048,
+    "total": 471282,
+    "code": 5494,
+    "seconds": 825.081094
+  },
+  "previous_batch": {
+    "n": 18,
+    "valid": 18,
+    "first": 14,
+    "passed": 16,
+    "first_rate": 0.7777777777777778,
+    "final_rate": 0.8888888888888888,
+    "first_all": 0.7777777777777778,
+    "final_all": 0.8888888888888888,
+    "single_request": 0,
+    "requests_per_valid": 3.3333333333333335,
+    "requests_per_pass": 3.75,
+    "labels": {
+      "first": 14,
+      "recovered": 2,
+      "fail": 2
+    },
+    "requests": 60,
+    "tools": 42,
+    "scripts": 35,
+    "input": 537561,
+    "cached": 248832,
+    "output": 9001,
+    "reasoning": 782,
+    "total": 546562,
+    "code": 5171,
+    "seconds": 796.11152
+  },
+  "matched_pass": {
+    "G1": {
+      "ids": [
+        "BAL18-01",
+        "BAL18-06",
+        "BAL18-08",
+        "BAL18-10",
+        "BAL18-15"
+      ],
+      "previous": {
+        "n": 5,
+        "valid": 5,
+        "first": 4,
+        "passed": 5,
+        "first_rate": 0.8,
+        "final_rate": 1.0,
+        "first_all": 0.8,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 4.0,
+        "requests_per_pass": 4.0,
+        "labels": {
+          "first": 4,
+          "recovered": 1
+        },
+        "requests": 20,
+        "tools": 15,
+        "scripts": 13,
+        "input": 149626,
+        "cached": 78336,
+        "output": 2858,
+        "reasoning": 247,
+        "total": 152484,
+        "code": 1728,
+        "seconds": 234.460937
+      },
+      "current": {
+        "n": 5,
+        "valid": 5,
+        "first": 5,
+        "passed": 5,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.2,
+        "requests_per_pass": 3.2,
+        "labels": {
+          "first": 5
+        },
+        "requests": 16,
+        "tools": 11,
+        "scripts": 9,
+        "input": 119947,
+        "cached": 69120,
+        "output": 2881,
+        "reasoning": 287,
+        "total": 122828,
+        "code": 1838,
+        "seconds": 207.62606
+      }
+    },
+    "G4": {
+      "ids": [
+        "BAL18-02",
+        "BAL18-04",
+        "BAL18-09",
+        "BAL18-11",
+        "BAL18-13"
+      ],
+      "previous": {
+        "n": 5,
+        "valid": 5,
+        "first": 4,
+        "passed": 5,
+        "first_rate": 0.8,
+        "final_rate": 1.0,
+        "first_all": 0.8,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.0,
+        "requests_per_pass": 3.0,
+        "labels": {
+          "first": 4,
+          "recovered": 1
+        },
+        "requests": 15,
+        "tools": 10,
+        "scripts": 8,
+        "input": 131499,
+        "cached": 64512,
+        "output": 2093,
+        "reasoning": 171,
+        "total": 133592,
+        "code": 1193,
+        "seconds": 165.084502
+      },
+      "current": {
+        "n": 5,
+        "valid": 5,
+        "first": 5,
+        "passed": 5,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.2,
+        "requests_per_pass": 3.2,
+        "labels": {
+          "first": 5
+        },
+        "requests": 16,
+        "tools": 11,
+        "scripts": 9,
+        "input": 118832,
+        "cached": 64512,
+        "output": 2341,
+        "reasoning": 295,
+        "total": 121173,
+        "code": 1344,
+        "seconds": 238.44927
+      }
+    },
+    "G6": {
+      "ids": [
+        "BAL18-03",
+        "BAL18-05",
+        "BAL18-07",
+        "BAL18-12",
+        "BAL18-14",
+        "BAL18-16"
+      ],
+      "previous": {
+        "n": 6,
+        "valid": 6,
+        "first": 6,
+        "passed": 6,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 2.6666666666666665,
+        "requests_per_pass": 2.6666666666666665,
+        "labels": {
+          "first": 6
+        },
+        "requests": 16,
+        "tools": 10,
+        "scripts": 9,
+        "input": 188043,
+        "cached": 64512,
+        "output": 2410,
+        "reasoning": 212,
+        "total": 190453,
+        "code": 1251,
+        "seconds": 255.902483
+      },
+      "current": {
+        "n": 6,
+        "valid": 6,
+        "first": 6,
+        "passed": 6,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 2.8333333333333335,
+        "requests_per_pass": 2.8333333333333335,
+        "labels": {
+          "first": 6
+        },
+        "requests": 17,
+        "tools": 11,
+        "scripts": 10,
+        "input": 130501,
+        "cached": 78336,
+        "output": 2496,
+        "reasoning": 272,
+        "total": 132997,
+        "code": 1328,
+        "seconds": 211.656811
+      }
+    },
+    "all": {
+      "ids": [
+        "BAL18-01",
+        "BAL18-02",
+        "BAL18-03",
+        "BAL18-04",
+        "BAL18-05",
+        "BAL18-06",
+        "BAL18-07",
+        "BAL18-08",
+        "BAL18-09",
+        "BAL18-10",
+        "BAL18-11",
+        "BAL18-12",
+        "BAL18-13",
+        "BAL18-14",
+        "BAL18-15",
+        "BAL18-16"
+      ],
+      "previous": {
+        "n": 16,
+        "valid": 16,
+        "first": 14,
+        "passed": 16,
+        "first_rate": 0.875,
+        "final_rate": 1.0,
+        "first_all": 0.875,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.1875,
+        "requests_per_pass": 3.1875,
+        "labels": {
+          "first": 14,
+          "recovered": 2
+        },
+        "requests": 51,
+        "tools": 35,
+        "scripts": 30,
+        "input": 469168,
+        "cached": 207360,
+        "output": 7361,
+        "reasoning": 630,
+        "total": 476529,
+        "code": 4172,
+        "seconds": 655.447923
+      },
+      "current": {
+        "n": 16,
+        "valid": 16,
+        "first": 16,
+        "passed": 16,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.0625,
+        "requests_per_pass": 3.0625,
+        "labels": {
+          "first": 16
+        },
+        "requests": 49,
+        "tools": 33,
+        "scripts": 28,
+        "input": 369280,
+        "cached": 211968,
+        "output": 7718,
+        "reasoning": 854,
+        "total": 376998,
+        "code": 4510,
+        "seconds": 657.732141
+      }
+    }
+  },
+  "matched_first": {
+    "G1": {
+      "ids": [
+        "BAL18-01",
+        "BAL18-06",
+        "BAL18-08",
+        "BAL18-15"
+      ],
+      "previous": {
+        "n": 4,
+        "valid": 4,
+        "first": 4,
+        "passed": 4,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 4.0,
+        "requests_per_pass": 4.0,
+        "labels": {
+          "first": 4
+        },
+        "requests": 16,
+        "tools": 12,
+        "scripts": 10,
+        "input": 119757,
+        "cached": 59904,
+        "output": 2217,
+        "reasoning": 198,
+        "total": 121974,
+        "code": 1305,
+        "seconds": 187.79918
+      },
+      "current": {
+        "n": 4,
+        "valid": 4,
+        "first": 4,
+        "passed": 4,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.25,
+        "requests_per_pass": 3.25,
+        "labels": {
+          "first": 4
+        },
+        "requests": 13,
+        "tools": 9,
+        "scripts": 7,
+        "input": 97549,
+        "cached": 55296,
+        "output": 2374,
+        "reasoning": 241,
+        "total": 99923,
+        "code": 1486,
+        "seconds": 167.748942
+      }
+    },
+    "G4": {
+      "ids": [
+        "BAL18-02",
+        "BAL18-04",
+        "BAL18-09",
+        "BAL18-13"
+      ],
+      "previous": {
+        "n": 4,
+        "valid": 4,
+        "first": 4,
+        "passed": 4,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.0,
+        "requests_per_pass": 3.0,
+        "labels": {
+          "first": 4
+        },
+        "requests": 12,
+        "tools": 8,
+        "scripts": 6,
+        "input": 106247,
+        "cached": 50688,
+        "output": 1715,
+        "reasoning": 132,
+        "total": 107962,
+        "code": 986,
+        "seconds": 130.378872
+      },
+      "current": {
+        "n": 4,
+        "valid": 4,
+        "first": 4,
+        "passed": 4,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.25,
+        "requests_per_pass": 3.25,
+        "labels": {
+          "first": 4
+        },
+        "requests": 13,
+        "tools": 9,
+        "scripts": 7,
+        "input": 97011,
+        "cached": 50688,
+        "output": 2006,
+        "reasoning": 225,
+        "total": 99017,
+        "code": 1171,
+        "seconds": 207.485183
+      }
+    },
+    "G6": {
+      "ids": [
+        "BAL18-03",
+        "BAL18-05",
+        "BAL18-07",
+        "BAL18-12",
+        "BAL18-14",
+        "BAL18-16"
+      ],
+      "previous": {
+        "n": 6,
+        "valid": 6,
+        "first": 6,
+        "passed": 6,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 2.6666666666666665,
+        "requests_per_pass": 2.6666666666666665,
+        "labels": {
+          "first": 6
+        },
+        "requests": 16,
+        "tools": 10,
+        "scripts": 9,
+        "input": 188043,
+        "cached": 64512,
+        "output": 2410,
+        "reasoning": 212,
+        "total": 190453,
+        "code": 1251,
+        "seconds": 255.902483
+      },
+      "current": {
+        "n": 6,
+        "valid": 6,
+        "first": 6,
+        "passed": 6,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 2.8333333333333335,
+        "requests_per_pass": 2.8333333333333335,
+        "labels": {
+          "first": 6
+        },
+        "requests": 17,
+        "tools": 11,
+        "scripts": 10,
+        "input": 130501,
+        "cached": 78336,
+        "output": 2496,
+        "reasoning": 272,
+        "total": 132997,
+        "code": 1328,
+        "seconds": 211.656811
+      }
+    },
+    "all": {
+      "ids": [
+        "BAL18-01",
+        "BAL18-02",
+        "BAL18-03",
+        "BAL18-04",
+        "BAL18-05",
+        "BAL18-06",
+        "BAL18-07",
+        "BAL18-08",
+        "BAL18-09",
+        "BAL18-12",
+        "BAL18-13",
+        "BAL18-14",
+        "BAL18-15",
+        "BAL18-16"
+      ],
+      "previous": {
+        "n": 14,
+        "valid": 14,
+        "first": 14,
+        "passed": 14,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.142857142857143,
+        "requests_per_pass": 3.142857142857143,
+        "labels": {
+          "first": 14
+        },
+        "requests": 44,
+        "tools": 30,
+        "scripts": 25,
+        "input": 414047,
+        "cached": 175104,
+        "output": 6342,
+        "reasoning": 542,
+        "total": 420389,
+        "code": 3542,
+        "seconds": 574.080536
+      },
+      "current": {
+        "n": 14,
+        "valid": 14,
+        "first": 14,
+        "passed": 14,
+        "first_rate": 1.0,
+        "final_rate": 1.0,
+        "first_all": 1.0,
+        "final_all": 1.0,
+        "single_request": 0,
+        "requests_per_valid": 3.0714285714285716,
+        "requests_per_pass": 3.0714285714285716,
+        "labels": {
+          "first": 14
+        },
+        "requests": 43,
+        "tools": 29,
+        "scripts": 24,
+        "input": 325061,
+        "cached": 184320,
+        "output": 6876,
+        "reasoning": 738,
+        "total": 331937,
+        "code": 3985,
+        "seconds": 586.890936
+      }
+    }
+  }
+}
