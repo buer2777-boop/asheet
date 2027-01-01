@@ -1,8 +1,8 @@
 [package]
 name = "asheet"
-version = "0.6.1"
+version = "0.6.2"
 edition = "2024"
-license = "Apache-2.0"
+license-file = "LICENSE"
 
 [dependencies]
 calamine = "0.41.0"

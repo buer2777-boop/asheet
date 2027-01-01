@@ -1,4 +1,4 @@
-# ASheet v0.6.1
+# ASheet v0.6.2
 
 [English](README.md) · **简体中文**
 
@@ -20,12 +20,12 @@
 
 把下面这段话发给能运行本地命令的 Agent。
 
-> 请为当前项目安装 ASheet v0.6.1。打开 https://github.com/buer2777-boop/asheet/releases/tag/v0.6.1 获取发布文件。Windows x64 下载便携包并核对 SHA-256，其他平台用 Cargo 从该标签构建。确保当前项目可以调用 `asheet`。运行 `asheet version --json`，确认版本为 0.6.1，且 `cli` 包含 `convert-v1` 和 `agent-install-v2`。如果支持项目技能，请在项目根目录运行 `asheet agent install`，按需用 `--skills-dir` 指定项目内的技能目录。保留已有自定义内容，报告安装位置和验证结果。
+> 请用 Cargo 从 https://github.com/buer2777-boop/asheet.git 的 v0.6.2 标签为当前项目安装 ASheet，使用锁定的依赖版本。确保当前项目可以调用 `asheet`。运行 `asheet version --json`，确认版本为 0.6.2，且 `cli` 包含 `convert-v1` 和 `agent-install-v2`。如果支持项目技能，请在项目根目录运行 `asheet agent install`，按需用 `--skills-dir` 指定项目内的技能目录。保留已有自定义内容，报告安装位置和验证结果。
 
 [技能说明](scripts/skills/asheet/SKILL.md)随便携包提供。无技能目录的 Agent 可直接使用 CLI。源码安装需要 Rust 和本机编译工具链。
 
 ```sh
-cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.1 --locked --bin asheet
+cargo install --git https://github.com/buer2777-boop/asheet.git --tag v0.6.2 --locked --bin asheet
 ```
 
 **从 v0.6.0 升级**时，请移除安装命令中的客户端名称。所有 Agent 都可使用 `asheet agent install`，默认写入 `.agents/skills/asheet/SKILL.md`。如需自定义位置，运行 `asheet agent install --skills-dir path/to/skills`。重复安装会保留现有文件，内容不同时返回 `SKILL_CONFLICT`。
@@ -54,7 +54,7 @@ Agent 可以向 `asheet convert --json` 的标准输入写入一个对象，然�
 
 ## ASheet v0.5.0 正式基准测试
 
-以下成绩来自 v0.5.0。v0.6.1 尚未进行正式基准测试。 [基准测试归档](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
+以下成绩来自 v0.5.0。v0.6.2 尚未进行正式基准测试。 [基准测试归档](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip) · [SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.5.0/asheet-benchmarks-v0.5.0.zip.sha256)
 
 2026-12-27，`gpt-6.1-terra`（medium）分别用三组工具完成相同的 6 道办公题。**本轮 18 项均首次通过。ASheet 的模型请求次数、总 Token 和累计耗时均为三组最低。**
 
@@ -119,7 +119,7 @@ total_revenue = SUM(revenue)
 
 ## 快速开始
 
-### 使用 Windows x64 便携包
+### 使用 Windows x64 便携包（v0.6.1）
 
 下载并解压 [asheet-win-x64.zip](https://github.com/buer2777-boop/asheet/releases/download/v0.6.1/asheet-win-x64.zip) ([SHA-256](https://github.com/buer2777-boop/asheet/releases/download/v0.6.1/asheet-win-x64.zip.sha256))，在包含 `asheet.exe` 的目录打开 PowerShell。运行引擎无需另装 Rust、Python、Node.js 或 SQLite。
 
@@ -154,4 +154,4 @@ cargo build --release --locked
 
 ## 许可
 
-ASheet 主项目采用 [Apache License 2.0](LICENSE) 许可。便携包中的第三方依赖许可仍适用于相应依赖。
+ASheet 主项目不再提供开源授权，著作权人[保留所有权利](LICENSE)。此前已授予的许可不受影响。第三方依赖仍适用各自的许可证。
